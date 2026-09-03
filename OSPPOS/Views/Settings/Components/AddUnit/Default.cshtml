@@ -6,45 +6,42 @@
      id="unitPanel">
 
     <div class="card">
-        <div class="card-header">
-                <h6 class="d-inline">Add Travel Type</h6>
+        <div class="card-header-custom">
+            <h6 class="d-inline">
+                Add Travel Type
+            </h6>
             
             <button id="btnCloseTravel" type="button" name="nCloseTravelPanel" data-close="travelPanel" class="d-line btn btn-sm btn-outline-danger fa-pull-right">X</button>
 
         </div>
              @using (Html.BeginForm("AddTravelType", "Settings", FormMethod.Post))
             {
-            <div class="card-body">
-                <div class="input-group">
-                    <div class="input-group-text">
-                        <i class="fas fa-code"></i>
-                    </div>  <div class="did-floating-label-content">
-                        <input type="text" asp-for="@Model.Name" id="txtAddTravelName" placeholder=""   required class=" did-floating-input">
-                        <label class="did-floating-label"  for="txtAddTravelName">Name</label>
-                    
-                    </div>
-                    </div>
-                <div class="input-group">
-                    <div class="input-group-text">
-                        <i class="fas fa-code"></i>
-                    </div>  <div class="did-floating-label-content">
-                        <input class="did-floating-input" type="text" asp-for="@Model.Code"id="txtAddTravelCode" placeholder=""  required>
-                    <label class="did-floating-label" for="txtAddTravelCode">Code</label>
-                    </div>
-                    </div>
-                <div class="input-group">
-                    <div class="input-group-text">
-                        <i class="fas fa-code"></i>
-                    </div>  <div class="did-floating-label-content">
-                        <input class="did-floating-input" type="text" asp-for="@Model.Description"  id="txtAddTravelDescription"  placeholder="" required>
+            <div  style="padding: 1rem;">
+              
+                     <div  class="did-floating-label-content">
+                    <input type="text" class="did-floating-input" asp-for="@Model.Name" id="txtAddTravelName" placeholder="" required>
+                    <label  for="txtAddTravelName" class="did-floating-label">Name</label>
+                </div>
+                <div style="position: relative;
+            margin-bottom: 1.5rem;">
+                    <input class="did-floating-input" type="text" asp-for="@Model.Code" id="txtAddTravelCode" placeholder="" required>
+                    <label  class="did-floating-label" for="txtAddTravelCode">Code</label>
+                </div>
+                
+             <div  class="did-floating-label-content">
+                    <input class="did-floating-input" type="text" asp-for="@Model.Description" id="txtAddTravelDescription" placeholder="" required>
                     <label class="did-floating-label" for="txtAddTravelDescription">Description</label>
-                    </div>
+                </div>
                    </div>
-                    </div>
+               
 
-                    <div class="card-footer"><button class="btn btn-block btn-primary">Save</button></div>
-                }
-            </div>
+            <div class="card"><button class="btn btn-block btn-outline-primary text-center">Save</button></div>
+        }
     </div>
+    </div> 
+    @section scripts {
+    
+    }
+
 
 

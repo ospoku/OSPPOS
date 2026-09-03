@@ -3,78 +3,77 @@
    ======================================== */
 
 /* ----- CARDS ----- */
-.card-custom {
+div.card-custom {
     border: 1px solid #2d323a;
     border-radius: 10px;
-    background: #1e2229;
+    background: #1e2229!important;
     transition: all 0.3s ease;
 }
 
-    .card-custom:hover {
+   div.card-custom:hover {
         border-color: #3d424a;
         box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
     }
 
-.card-header-custom {
-    padding: 0.75rem 1rem;
-    background: transparent;
-    border-bottom: 1px solid #2d323a;
+div.card-header-custom {
+    padding: 0.75rem 1rem!important;
+    background: transparent!important;
+    border-bottom: 1px solid #2d323a!important;
 }
 
-    .card-header-custom h6 {
+ div.card-header-custom h6 {
         font-weight: 600;
         color: #e4e6eb;
         margin: 0;
         font-size: 0.9rem;
     }
 
-        .card-header-custom h6 i {
+       div.card-header-custom h6 i {
             color: #667eea;
             margin-right: 8px;
         }
 
-.card-body-custom {
+div.card-body-custom {
     padding: 1rem;
 }
 
-.card-custom::-webkit-scrollbar
+div.card-custom::-webkit-scrollbar
  {
     width: 6px;
 }
 
-.card-custom::-webkit-scrollbar-track
+div.card-custom::-webkit-scrollbar-track
  {
     background: #1a1d23;
     border-radius: 10px;
 }
 
-.card-custom::-webkit-scrollbar-thumb
+div.card-custom::-webkit-scrollbar-thumb
  {
     background: #3d424a;
     border-radius: 10px;
 }
 
-    .card-custom::-webkit-scrollbar-thumb:hover
-     {
+    div .card-custom::-webkit-scrollbar-thumb:hover {
         background: #4d525a;
     }
 
 
-.card-body::-webkit-scrollbar {
+div.card-body::-webkit-scrollbar {
     width: 6px;
 }
 
-.card-body::-webkit-scrollbar-track {
+div.card-body::-webkit-scrollbar-track {
     background: #1a1d23;
     border-radius: 10px;
 }
 
-.card-body::-webkit-scrollbar-thumb {
+div.card-body::-webkit-scrollbar-thumb {
     background: #3d424a;
     border-radius: 10px;
 }
 
-    .card-body::-webkit-scrollbar-thumb:hover {
+    div .card-body::-webkit-scrollbar-thumb:hover {
         background: #4d525a;
     }
 
@@ -176,7 +175,7 @@
     border-radius: 8px;
     font-size: 0.95rem;
     transition: all 0.3s ease;
-    background: #1a1d23;
+    background: #1a1d23!important;
     color: #e4e6eb;
 }
 
@@ -187,7 +186,7 @@
         box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
     }
         .did-floating-input:focus ~ .did-floating-label {
-            top: -10px;
+            top: -10px!important;
             font-size: 13px;
             background: #1e2229;
         }
@@ -200,7 +199,66 @@
     }
 .did-floating-label {
     position: absolute;
-    top: 10px;
+    top: 10px!important;
+    left: 12px;
+    background: #1a1d23;
+    padding: 0 6px;
+    font-size: 0.8rem;
+    color: #8c929a;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    /*--------------------------*/
+
+
+
+
+    -moz-transition: 0.2s ease all;
+    -webkit-transition: 0.2s ease all;
+}
+
+/* ----- DIV FLOATING LABELS ----- */
+div.did-floating-label-content {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+div.did-floating-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #2d323a;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: #1a1d23 !important;
+    color: #e4e6eb;
+}
+
+    div .did-floating-input:focus {
+        border-color: #667eea;
+        outline: 0;
+        background: #1e2229;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    }
+
+        div .did-floating-input:focus ~ .did-floating-label {
+            top: -10px !important;
+            font-size: 13px;
+            background: #1e2229;
+        }
+
+    div .did-floating-input::placeholder {
+        color: #6c757d;
+    }
+
+    div .did-floating-input:not(:placeholder-shown) ~ .did-floating-label {
+        top: -10px;
+        font-size: 13px;
+    }
+
+div.did-floating-label {
+    position: absolute;
+    top: 10px !important;
     left: 12px;
     background: #1a1d23;
     padding: 0 6px;
