@@ -3,19 +3,19 @@
    ======================================== */
 
 /* ----- CARDS ----- */
-div.card-custom {
+.card-custom {
     border: 1px solid #2d323a;
     border-radius: 10px;
     background: #1e2229!important;
     transition: all 0.3s ease;
 }
 
-   div.card-custom:hover {
+   .card-custom:hover {
         border-color: #3d424a;
         box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
     }
 
-div.card-header-custom {
+.card-header-custom {
     padding: 0.75rem 1rem!important;
     background: transparent!important;
     border-bottom: 1px solid #2d323a!important;
@@ -162,119 +162,72 @@ div.card-body::-webkit-scrollbar-thumb {
             color: white !important;
         }
 
+
+
 /* ----- FLOATING LABELS ----- */
+
 .did-floating-label-content {
     position: relative;
     margin-bottom: 1.5rem;
 }
 
 .did-floating-input {
+    display: block;
     width: 100%;
-    padding: 0.75rem 1rem;
+    box-sizing: border-box;
+    padding: 1.15rem 1rem 0.55rem;
     border: 1.5px solid #2d323a;
     border-radius: 8px;
     font-size: 0.95rem;
-    transition: all 0.3s ease;
-    background: #1a1d23!important;
-    color: #e4e6eb;
-}
-
-    .did-floating-input:focus {
-        border-color: #667eea;
-        outline: 0;
-        background: #1e2229;
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
-    }
-        .did-floating-input:focus ~ .did-floating-label {
-            top: -10px!important;
-            font-size: 13px;
-            background: #1e2229;
-        }
-    .did-floating-input::placeholder {
-        color: #6c757d;
-    }
-    .did-floating-input:not(:placeholder-shown) ~ .did-floating-label {
-        top: -10px;
-        font-size: 13px;
-    }
-.did-floating-label {
-    position: absolute;
-    top: 10px!important;
-    left: 12px;
-    background: #1a1d23;
-    padding: 0 6px;
-    font-size: 0.8rem;
-    color: #8c929a;
-    pointer-events: none;
-    transition: all 0.2s ease;
-    font-weight: 500;
-    /*--------------------------*/
-
-
-
-
-    -moz-transition: 0.2s ease all;
-    -webkit-transition: 0.2s ease all;
-}
-
-/* ----- DIV FLOATING LABELS ----- */
-div.did-floating-label-content {
-    position: relative;
-    margin-bottom: 1.5rem;
-}
-
-div.did-floating-input {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1.5px solid #2d323a;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    transition: all 0.3s ease;
     background: #1a1d23 !important;
     color: #e4e6eb;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-    div .did-floating-input:focus {
+    /* Input focus */
+    .did-floating-input:focus {
         border-color: #667eea;
-        outline: 0;
-        background: #1e2229;
         box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
     }
 
-        div .did-floating-input:focus ~ .did-floating-label {
-            top: -10px !important;
-            font-size: 13px;
-            background: #1e2229;
-        }
-
-    div .did-floating-input::placeholder {
-        color: #6c757d;
-    }
-
-    div .did-floating-input:not(:placeholder-shown) ~ .did-floating-label {
-        top: -10px;
-        font-size: 13px;
-    }
-
-div.did-floating-label {
+/* Label default position */
+.did-floating-label {
     position: absolute;
-    top: 10px !important;
+    top: 50%;
     left: 12px;
+    transform: translateY(-50%);
     background: #1a1d23;
     padding: 0 6px;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: #8c929a;
     pointer-events: none;
-    transition: all 0.2s ease;
+    transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease, transform 0.2s ease;
     font-weight: 500;
-    /*--------------------------*/
-
-
-
-
-    -moz-transition: 0.2s ease all;
-    -webkit-transition: 0.2s ease all;
+    white-space: nowrap;
 }
+
+/* Float label on focus or when input has a value */
+.did-floating-input:focus ~ .did-floating-label,
+.did-floating-input:not(:placeholder-shown) ~ .did-floating-label {
+    top: 0px;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: #667eea;
+}
+
+/* Keep the label background consistent */
+.did-floating-input:focus ~ .did-floating-label,
+.did-floating-input:not(:placeholder-shown) ~ .did-floating-label {
+    background: #1a1d23;
+}
+
+/* Placeholder */
+.did-floating-input::placeholder {
+    color: transparent;
+}
+
+
 
 /* ----- CHECKBOX ----- */
 .form-check-input-dark {

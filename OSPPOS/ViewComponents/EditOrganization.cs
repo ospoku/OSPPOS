@@ -5,14 +5,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace OSPPOS.ViewComponents
 {
-    public class Organization:ViewComponent
+    public class EditOrganization:ViewComponent
     {
 
-        public async Task <IViewComponentResult> InvokeAsync()
+        public IViewComponentResult Invoke()
         {
 
             return View();
         }
-      
+
     }
 }

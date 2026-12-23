@@ -10,9 +10,8 @@ namespace OSPPOS.Data
 {
     public class XContext(DbContextOptions<XContext> options) : AuditableIdentityContext(options)
     {
-        
- 
-     
+    
+
         public DbSet<Message> Messages { get; set; }
       
  public DbSet<Invoice> Invoices { get; set; }
@@ -36,6 +35,7 @@ namespace OSPPOS.Data
         public DbSet<SaleOrder> SaleOrders { get; set; }
         public DbSet<SaleOrderItem> SaleOrderItems { get; set; }    
         public DbSet<Payment> Payments { get; set; }
+        public DbSet<Organization> Organizations { get; set; }
 
 
 
