@@ -12,7 +12,7 @@ namespace OSPPOS.ViewModels
         public string? ContactPerson { get; set; }
         public string? Phone { get; set; }
         public string? Email { get; set; }
-        public string? Address { get; set; }
+        public string? Symbol { get; set; }
         public bool IsActive { get; set; } = true;
  
       
@@ -21,8 +21,8 @@ namespace OSPPOS.ViewModels
         public bool CanInsert { get; set; } public bool CanUpdate { get; set; } 
         public bool CanPrint { get; set; }
         public Guid PublicId { get; set; }
-        public string Code { get; internal set; }
-        public string? Description { get; internal set; }
+        public string Code { get;  set; }
+        public string? Description { get;  set; }
     }
 }
 

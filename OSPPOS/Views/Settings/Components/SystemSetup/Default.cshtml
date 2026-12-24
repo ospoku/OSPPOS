@@ -37,36 +37,31 @@
         </button>
      
     </li>
-    <li class="nav-item" role="presentation">
+@*     <li class="nav-item" role="presentation">
         <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" type="button" role="tab">
             <i class="bi bi-gear"></i>Settings
         </button>
      
-    </li>
+    </li> *@
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="activity-tab" data-bs-toggle="tab" data-bs-target="#activities" type="button" role="tab">
             <i class="bi bi-clock-history"></i>Activity
         </button>
-     
     </li>
-   
         <li class="nav-item" role="presentation">
         <button class="nav-link" id="customersettings-tab" data-bs-toggle="tab" data-bs-target="#customerSettings" type="button" role="tab">
             <i class="bi bi-building"></i>Customer Settings
         </button>
-
     </li>
            <li class="nav-item" role="presentation">
         <button class="nav-link" id="finance-tab" data-bs-toggle="tab" data-bs-target="#finance" type="button" role="tab">
             <i class="bi bi-coin"></i>Finance
         </button>
-
     </li>
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="backup-tab" data-bs-toggle="tab" data-bs-target="#backup" type="button" role="tab">
             <i class="bi bi-upload"></i>Backup
         </button>
-
     </li>
 </ul>
 <div class="tab-content">
@@ -75,9 +70,9 @@
     </div>
     <div class="tab-pane fade" id="units">
          @await Component.InvokeAsync(nameof(ViewUnits))
-    </div>  <div class="tab-pane fade" id="categories">
+    </div> 
+    <div class="tab-pane fade" id="categories">
         @await Component.InvokeAsync(nameof(ViewCategories))
-    
     </div>
     <div class="tab-pane fade" id="activities">
         @await Component.InvokeAsync(nameof(ViewActivities))
@@ -87,7 +82,8 @@
     </div>
     <div class="tab-pane fade" id="finance">
         @await Component.InvokeAsync(nameof(Finance))
-    </div>  <div class="tab-pane fade" id="backup">
+    </div>
+    <div class="tab-pane fade" id="backup">
         @await Component.InvokeAsync(nameof(Backup))
     </div>
     <!-- ... other panes ... -->
@@ -104,7 +100,7 @@
               ],
               language: {
                 search: "Search:",
-                lengthMenu: "Show _MENU_ products",
+                lengthMenu: "Show _MENU_ Products",
                  info: "Showing _START_ to _END_ of _TOTAL_ products",
                  infoEmpty: "No product found",
                  infoFiltered: "(filtered from _MAX_ total products)",
@@ -113,6 +109,72 @@
                  dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>' +
                    '<"row"<"col-sm-12"tr>>' +
                      '<"row"<"col-sm-12 col-md-5"i><"col-sm-12 col-md-7"p>>'
-              })}));
+              });
+             $('#organizationsTable').DataTable({
+              pageLength: 5,
+              lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+             order: [[4, 'desc']],
+            columnDefs: [
+               { orderable: false, targets: 5 }
+            ],
+            language: {
+              search: "Search:",
+              lengthMenu: "Show _MENU_ Organizations",
+               info: "Showing _START_ to _END_ of _TOTAL_ products",
+               infoEmpty: "No product found",
+               infoFiltered: "(filtered from _MAX_ total products)",
+                zeroRecords: "No product found"
+              },
+               dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>' +
+                 '<"row"<"col-sm-12"tr>>' +
+                   '<"row"<"col-sm-12 col-md-5"i><"col-sm-12 col-md-7"p>>'
+            })}));
     </script>
-}  
+    }
+
+@* @section scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            function initializeDataTable(tableId, entityName) {
+
+                const table = $(`#${tableId}`);
+
+                if (!table.length) return;
+
+                table.DataTable({
+                    pageLength: 5,
+
+                    lengthMenu: [
+                        [5, 10, 25, 50, -1],
+                        [5, 10, 25, 50, "All"]
+                    ],
+
+                    order: [[4, 'desc']],
+
+                    columnDefs: [
+                        { orderable: false, targets: 5 }
+                    ],
+
+                    language: {
+                        search: "Search:",
+                        lengthMenu: `Show _MENU_ ${entityName}`,
+                        info: `Showing _START_ to _END_ of _TOTAL_ ${entityName.toLowerCase()}`,
+                        infoEmpty: `No ${entityName.toLowerCase()} found`,
+                        infoFiltered: `(filtered from _MAX_ total ${entityName.toLowerCase()})`,
+                        zeroRecords: `No ${entityName.toLowerCase()} found`
+                    },
+
+                    dom:
+                        '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>' +
+                        '<"row"<"col-sm-12"tr>>' +
+                        '<"row"<"col-sm-12 col-md-5"i><"col-sm-12 col-md-7"p>>'
+                });
+            }
+
+            initializeDataTable("unitsTable", "Products");
+            initializeDataTable("organizationsTable", "Organizations");
+
+        });
+    </script>
+} *@

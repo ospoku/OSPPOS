@@ -15,17 +15,17 @@ namespace OSPPOS.ViewComponents
         public IViewComponentResult Invoke()
         {
 
-            var orgs = from o in dcx.Organizations.ToList()
-                       select new ViewOrganizationsVM
-                       {
+            var orgs = dcx.Organizations.Select(o => new ViewOrganizationsVM
+            {
                 OrganizationId = o.OrganizationId,
+            Address=o.Address,
                 BusinessName = o.Name,
-                Address = o.Address,
-                Phone = o.Phone,
-                Email = o.Email,
-                TaxNumber = o.TaxNumber,
-                IsActive = o.IsActive
-            };
+                Email=o.Email,
+                IsActive=o.IsActive,
+                Phone=o.Phone,
+                TaxNumber=o.TaxNumber,
+            })
+         .ToList();
 
             return View(orgs);
         }

@@ -9,7 +9,7 @@
 @using OSPPOS.ViewModels
 @inject UserManager<AppUser> usm;
 
-@model IEnumerable<OSPPOS.ViewModels.ViewUnitsVM>;
+@model IEnumerable<OSPPOS.ViewModels.ViewUnitsVM>
 @inject Microsoft.AspNetCore.DataProtection.IDataProtectionProvider DataProtectionProvider
 
 @{
@@ -33,16 +33,12 @@
                     <thead>
                         <tr>
                             <th>Name</th>
-                            <th>Phone</th>
-                            <th>Email</th>
-                            <th>Address</th>
-                            <th>Tax Number</th>
-                            <th>IsActive</th>
-                            <th>Allow Credit</th>
-                            <th>Credit Limit</th>
-                            <th>Sales Order</th>
-                            <th>Payments</th>
-                            <th>Total Debt</th>
+                            <th>Symbol</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                         
+                      
+                         
                             <th class="text-end">Actions</th>
                         </tr>
                     </thead>
@@ -52,19 +48,16 @@
                         <tr>
                             
                                 <td class="ellipsed-text">@customer.Name</td>
-                            <td class="ellipsed-text"> @customer.Phone</td>
+                            <td class="ellipsed-text"> @customer.Symbol</td>
 
-                            <td class="ellipsed-text">@customer.Email</td>
+                            <td class="ellipsed-text">@customer.Description</td>
                             <td class="ellipsed-text">
-                                @customer.Address
+                                
                             </td>
                             <td>@customer.Phone</td>
                             <td ><span class="status-badge status-active">@customer.IsActive</span></td>
                             <td>@customer.Email</td>
-                                <td>@customer.Address</td>
-                                <td>@customer.Address</td>
-                                <td>@customer.Address</td>
-                                <td>@customer.Address</td>
+                             
                  
                                 <td>
                                 <div class="dropdown action-dropdown">
