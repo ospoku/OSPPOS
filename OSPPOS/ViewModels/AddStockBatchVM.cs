@@ -18,7 +18,7 @@ namespace OSPPOS.ViewModels
         [Required(ErrorMessage = "Received date is required")]
         public DateTime ReceivedDate { get; set; } = DateTime.UtcNow;
 
-        public string? SupplierInvoiceRef { get; set; }
+        public string? SupplierSaleRef { get; set; }
         public string? Notes { get; set; }
 
         // Line items

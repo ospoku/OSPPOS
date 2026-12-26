@@ -2,9 +2,9 @@
 using OSPPOS.Data;
 using System.ComponentModel.DataAnnotations;
 
-namespace OSPPOS.DTO.Invoice
+namespace OSPPOS.DTO.Sale
 {
-    public class UpdateInvoiceDTO :TableAudit
+    public class UpdateSaleDTO :TableAudit
     {
         public DateTime? DueDate { get; set; }
         // Product Details

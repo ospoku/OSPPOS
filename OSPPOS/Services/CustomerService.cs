@@ -51,15 +51,15 @@ namespace OSPPOS.Services
             return await ctx.SaveChangesAsync() > 0;
         }
 
-        public async Task<Customer?> GetCustomerStatementAsync(int id)
-        {
-            return await ctx.Customers
-                .Include(x => x.SaleOrders)
-                    .ThenInclude(o => o.Items)
-                        .ThenInclude(i => i.Product)
-                .Include(x => x.SaleOrders)
-                .FirstOrDefaultAsync(x => x.CustomerId == id);
-        }
+        //public async Task<Customer?> GetCustomerStatementAsync(int id)
+        //{
+        //    return await ctx.Customers
+        //        .Include(x => x.Sale)
+        //            .ThenInclude(o => o.Items)
+        //                .ThenInclude(i => i.Product)
+        //        .Include(x => x.SaleOrders)
+        //        .FirstOrDefaultAsync(x => x.CustomerId == id);
+        //}
         public async Task<List<ViewCustomersDTO>> ViewCustomersAsync(ViewCustomersDTO viewCustomersDTO)
         {
             var customers = ctx.Customers.Select(c => new ViewCustomersDTO() {Name=c.Name }).ToListAsync();

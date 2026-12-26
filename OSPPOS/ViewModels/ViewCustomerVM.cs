@@ -19,9 +19,9 @@ namespace OSPPOS.ViewModels
         public decimal CreditLimit { get; set; } = 0;
         public bool AllowCredit { get; set; } = false;
         public bool IsActive { get; set; } = true;
-        public ICollection<SaleOrder> SaleOrders { get; set; } = [];
+
         public ICollection<Payment> Payments { get; set; } = [];
-        public ICollection <Invoice> Invoices { get; set; } = [];
+        public ICollection <Sale> Sales { get; set; } = [];
         // Computed
   
     }

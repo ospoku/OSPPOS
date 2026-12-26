@@ -16,7 +16,7 @@ namespace OSPPOS.Models
     
 
             public ICollection<Product> Products { get; set; } = [];
-            public ICollection<StockBatch> StockBatches { get; set; } = [];
+ 
         }
     }
 

@@ -27,27 +27,27 @@ public class InventoryController(XContext db, IReportService report) : Controlle
  
 
     // Stock movement for a single product
-    public async Task<IActionResult> Movement(int id)
-    {
-        var product = await ctx.Products.Include(p => p.Category).FirstOrDefaultAsync(p => p.ProductId == id);
-        if (product is null) return NotFound();
+    //public async Task<IActionResult> Movement(int id)
+    //{
+    //    var product = await ctx.Products.Include(p => p.Category).FirstOrDefaultAsync(p => p.ProductId == id);
+    //    if (product is null) return NotFound();
 
-        var batches = await ctx.StockBatchItems
-            .Include(i => i).ThenInclude(b => b)
-            .Where(i => i.ProductId == id)
-            .OrderByDescending(i => i)
-            .ToListAsync();
+    //    var batches = await ctx.StockBatchItems
+    //        .Include(i => i).ThenInclude(b => b)
+    //        .Where(i => i.ProductId == id)
+    //        .OrderByDescending(i => i)
+    //        .ToListAsync();
 
-        var sales = await ctx.SaleOrderItems
-            .Include(i => i.SaleOrder).ThenInclude(o => o.Customer)
-            .Where(i => i.ProductId == id)
-            .OrderByDescending(i => i.SaleOrder.OrderDate)
-            .ToListAsync();
+    //    var sales = await ctx.SaleOrderItems
+    //        .Include(i => i.SaleOrder).ThenInclude(o => o.Customer)
+    //        .Where(i => i.ProductId == id)
+    //        .OrderByDescending(i => i.SaleOrder.OrderDate)
+    //        .ToListAsync();
 
-        ViewBag.Product = product;
-        ViewBag.Batches = batches;
-        ViewBag.Sales = sales;
-        return View();
-    }
+    //    ViewBag.Product = product;
+    //    ViewBag.Batches = batches;
+    //    ViewBag.Sales = sales;
+    //    return View();
+    //}
 }
 

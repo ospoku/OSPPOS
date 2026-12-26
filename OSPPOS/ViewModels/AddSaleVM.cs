@@ -8,7 +8,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace OSPPOS.ViewModels
 {
-    public class AddSaleOrderVM
+    public class AddSaleVM
     {
         public int CustomerId { get; set; }
         

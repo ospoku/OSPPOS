@@ -5,18 +5,18 @@ using System.ComponentModel.DataAnnotations;
 
     namespace OSPPOS.Models
     {
-        public class Invoice : TableAudit
+        public class Sale : TableAudit
     {
         [Key]
             public int Id { get; set; }
 
-            public string InvoiceNumber { get; set; }
+            public string SaleNumber { get; set; }
 
-            public DateTime InvoiceDate { get; set; }
-            public DateTime? DueDate { get; set; }
+            public DateTime SaleDate { get; set; }
+          
 
             // Relationships
-            public ICollection<InvoiceItem> Items { get; set; } = [];
+            public ICollection<SaleItem> Items { get; set; } = [];
             public ICollection<Payment> Payments { get; set; } = [];
 
             // Discounts
@@ -40,14 +40,14 @@ using System.ComponentModel.DataAnnotations;
         public string? Notes { get; set; }
     }
 
-        public class InvoiceItem:TableAudit
+        public class SaleItem:TableAudit
         {
             [Key]
             public int Id { get; set; }
 
             // Foreign key → Invoice
             public int InvoiceId { get; set; }
-            public Invoice Invoice { get; set; } = null!;
+            public Sale Invoice { get; set; } = null!;
 
             // Product being sold
             public int ProductId { get; set; }

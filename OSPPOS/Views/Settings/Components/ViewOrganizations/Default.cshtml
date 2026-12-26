@@ -36,13 +36,10 @@
                             <th>Phone</th>
                             <th>Email</th>
                             <th>Address</th>
-                            <th>Tax Number</th>
+                     <th>Description</th>
                             <th>IsActive</th>
-                            <th>Allow Credit</th>
-                            <th>Credit Limit</th>
-                            <th>Sales Order</th>
-                            <th>Payments</th>
-                            <th>Total Debt</th>
+                       
+                          
                             <th class="text-end">Actions</th>
                         </tr>
                     </thead>
@@ -53,18 +50,16 @@
                                 <td class="ellipsed-text">@customer.Address</td>
                             <td class="ellipsed-text"> @customer.Phone</td>
                             <td class="ellipsed-text">@customer.Email</td>
-                            <td class="ellipsed-text">
-                                @customer.Address
-                            </td>
-                            <td>@customer.Phone</td>
-                            <td ><span class="status-badge status-active">@customer.IsActive</span></td>
-                            <td>@customer.Email</td>
                                 <td>@customer.BusinessName</td>
-                                <td>@customer.TaxNumber</td>
-                                <td></td>
-                                <td></td>
+                                <td>@customer.BusinessName</td>
+                         
+                            <td ><span class="status-badge status-active">@customer.IsActive</span></td>
+                          
+                              
+                             
+                          
                                 <td>
-                                <div class="dropdown action-dropdown">
+                                <div class="dropdown action-dropdown text-end">
                                     <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown">
                                         Select Action
                                     </button>

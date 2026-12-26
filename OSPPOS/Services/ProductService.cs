@@ -61,15 +61,7 @@ namespace OSPPOS.Services
             throw new NotImplementedException();
         }
 
-        public Task<SaleOrder?> GetOrderAsync(int id)
-        {
-            throw new NotImplementedException();
-        }
 
-        public Task<List<SaleOrder>> GetOrdersAsync(DateTime? from, DateTime? to, PaymentStatus? status, SaleType? type)
-        {
-            throw new NotImplementedException();
-        }
 
         public Task<(bool Success, string Error)> RecordPaymentAsync(RecordPaymentVM vm, string userId)
         {

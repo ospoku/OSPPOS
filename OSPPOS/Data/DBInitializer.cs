@@ -134,21 +134,21 @@ namespace OSPPOS.Data
                 var customers = dcx.Customers.ToList();
 
                 // =========================
-                // INVOICES
+                // SaleS
                 // =========================
-                if (!dcx.Invoices.Any())
+                if (!dcx.Sales.Any())
                 {
-                    var invoices = new List<Invoice>();
+                    var Sales = new List<Sale>();
 
                     for (int i = 1; i <= 20; i++)
                     {
-                        var items = new List<InvoiceItem>();
+                        var items = new List<SaleItem>();
 
                         for (int j = 0; j < rand.Next(1, 4); j++)
                         {
                             var p = products[rand.Next(products.Count)];
 
-                            items.Add(new InvoiceItem
+                            items.Add(new SaleItem
                             {
                                 ProductId = p.ProductId,
                                 Quantity = rand.Next(1, 5),
@@ -156,11 +156,11 @@ namespace OSPPOS.Data
                             });
                         }
 
-                        var invoice = new Invoice
+                        var Sale = new Sale
                         {
-                            InvoiceNumber = $"INV-{i:D3}",
-                            InvoiceDate = DateTime.UtcNow.AddDays(-rand.Next(30)),
-                            DueDate = DateTime.UtcNow.AddDays(rand.Next(5, 20)),
+                            SaleNumber = $"INV-{i:D3}",
+                            SaleDate = DateTime.UtcNow.AddDays(-rand.Next(30)),
+                            //SaleDate = DateTime.UtcNow.AddDays(rand.Next(5, 20)),
                             CustomerId = rand.Next(0, 2) == 1 ? customers[rand.Next(customers.Count)].CustomerId : null,
                             WalkInCustomerName = $"Walk-in {i}",
                             Discount = rand.Next(0, 20),
@@ -172,7 +172,7 @@ namespace OSPPOS.Data
                         {
                             var total = items.Sum(x => x.Quantity * x.UnitPrice);
 
-                        invoice.Payments = new List<Payment>
+                        Sale.Payments = new List<Payment>
                         {
                             new Payment
                             {
@@ -183,95 +183,95 @@ namespace OSPPOS.Data
                         };
                         }
 
-                        invoices.Add(invoice);
+                        Sales.Add(Sale);
                     }
 
-                    dcx.Invoices.AddRange(invoices);
+                    dcx.Sales.AddRange(Sales);
                     dcx.SaveChanges();
                 }
 
                 // =========================
                 // SALE ORDERS
                 // =========================
-                if (!dcx.SaleOrders.Any())
-                {
-                    var orders = new List<SaleOrder>();
+            //    if (!dcx.SaleOrders.Any())
+            //    {
+            //        var orders = new List<SaleOrder>();
 
-                    for (int i = 1; i <= 20; i++)
-                    {
-                        var items = new List<SaleOrderItem>();
+            //        for (int i = 1; i <= 20; i++)
+            //        {
+            //            var items = new List<SaleOrderItem>();
 
-                        for (int j = 0; j < rand.Next(1, 4); j++)
-                        {
-                            var p = products[rand.Next(products.Count)];
+            //            for (int j = 0; j < rand.Next(1, 4); j++)
+            //            {
+            //                var p = products[rand.Next(products.Count)];
 
-                            items.Add(new SaleOrderItem
-                            {
-                                ProductId = p.ProductId,
-                                Quantity = rand.Next(1, 5),
-                                UnitPrice = p.SellingPrice
-                            });
-                        }
+            //                items.Add(new SaleOrderItem
+            //                {
+            //                    ProductId = p.ProductId,
+            //                    Quantity = rand.Next(1, 5),
+            //                    UnitPrice = p.SellingPrice
+            //                });
+            //            }
 
-                        orders.Add(new SaleOrder
-                        {
-                            OrderNumber = $"SO-{i:D3}",
-                            OrderDate = DateTime.UtcNow.AddDays(-rand.Next(30)),
-                            CustomerId = customers[rand.Next(customers.Count)].CustomerId,
-                            Items = items
-                        });
-                    }
+            //            orders.Add(new SaleOrder
+            //            {
+            //                OrderNumber = $"SO-{i:D3}",
+            //                OrderDate = DateTime.UtcNow.AddDays(-rand.Next(30)),
+            //                CustomerId = customers[rand.Next(customers.Count)].CustomerId,
+            //                Items = items
+            //            });
+            //        }
 
-                    dcx.SaleOrders.AddRange(orders);
-                    dcx.SaveChanges();
-                }
+            //        dcx.SaleOrders.AddRange(orders);
+            //        dcx.SaveChanges();
+            //    }
 
-            if (!dcx.StockBatches.Any())
-            {
+            //if (!dcx.StockBatches.Any())
+            //{
 
 
-                var suppliers = dcx.Suppliers.ToList();
+            //    var suppliers = dcx.Suppliers.ToList();
             
 
-                var batches = new List<StockBatch>();
+            //    var batches = new List<StockBatch>();
 
-                for (int i = 1; i <= 15; i++)
-                {
-                    var supplier = suppliers[rand.Next(suppliers.Count)];
+            //    for (int i = 1; i <= 15; i++)
+            //    {
+            //        var supplier = suppliers[rand.Next(suppliers.Count)];
 
-                    var items = new List<StockBatchItem>();
+            //        var items = new List<StockBatchItem>();
 
-                    int itemCount = rand.Next(2, 5);
+            //        int itemCount = rand.Next(2, 5);
 
-                    for (int j = 0; j < itemCount; j++)
-                    {
-                        var product = products[rand.Next(products.Count)];
+            //        for (int j = 0; j < itemCount; j++)
+            //        {
+            //            var product = products[rand.Next(products.Count)];
 
-                        var quantity = rand.Next(5, 50);
-                        var costPrice = product.SellingPrice * 0.6m; // assume margin
+            //            var quantity = rand.Next(5, 50);
+            //            var costPrice = product.SellingPrice * 0.6m; // assume margin
 
-                        items.Add(new StockBatchItem
-                        {
-                            ProductId = product.ProductId,
-                            Quantity = quantity,
-                            UnitCost = costPrice
-                        });
-                    }
+            //            items.Add(new StockBatchItem
+            //            {
+            //                ProductId = product.ProductId,
+            //                Quantity = quantity,
+            //                UnitCost = costPrice
+            //            });
+            //        }
 
-                    batches.Add(new StockBatch
-                    {
-                        GRNNumber = $"GRN-{DateTime.UtcNow.Year}-{i:D3}",
-                        SupplierId = supplier.SupplierId,
-                        ReceivedDate = DateTime.UtcNow.AddDays(-rand.Next(1, 60)),
-                        SupplierInvoiceRef = $"SUP-INV-{rand.Next(1000, 9999)}",
-                        Notes = "Initial stock load",
-                        Items = items
-                    });
-                }
+            //        batches.Add(new StockBatch
+            //        {
+            //            GRNNumber = $"GRN-{DateTime.UtcNow.Year}-{i:D3}",
+            //            SupplierId = supplier.SupplierId,
+            //            ReceivedDate = DateTime.UtcNow.AddDays(-rand.Next(1, 60)),
+            //            SupplierSaleRef = $"SUP-INV-{rand.Next(1000, 9999)}",
+            //            Notes = "Initial stock load",
+            //            Items = items
+            //        });
+            //    }
 
-                dcx.StockBatches.AddRange(batches);
-                dcx.SaveChanges();
-            }
+            //    dcx.StockBatches.AddRange(batches);
+            //    dcx.SaveChanges();
+            //}
 
 
 

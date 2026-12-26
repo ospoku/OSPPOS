@@ -12,7 +12,7 @@ namespace OSPPOS.ViewModels
         public DateTime? DueDate { get; set; }
 
         // Relationships
-        public ICollection<InvoiceItem> Items { get; set; } = [];
+        public ICollection<SaleItem> Items { get; set; } = [];
         public ICollection<Payment> Payments { get; set; } = [];
 
         // Discounts

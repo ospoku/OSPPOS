@@ -36,8 +36,7 @@ namespace OSPPOS.Models
         public bool IsActive { get; set; } = true;
         
 
-        public ICollection<StockBatchItem> StockBatchItems { get; set; } = [];
-        public ICollection<SaleOrderItem> SaleOrderItems { get; set; } = [];
+
 
         public bool IsLowStock => CurrentStock <= ReorderLevel;
         public decimal ProfitMargin => SellingPrice > 0

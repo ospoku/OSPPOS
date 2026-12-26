@@ -11,7 +11,7 @@
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-@model IEnumerable<OSPPOS.ViewModels.ViewInvoicesVM>;
+@model IEnumerable<OSPPOS.ViewModels.ViewSalesVM>;
 @inject Microsoft.AspNetCore.DataProtection.IDataProtectionProvider DataProtectionProvider
 
 @{
@@ -19,24 +19,24 @@
     var protector = DataProtectionProvider.CreateProtector("IdProtector");
   
 }
-<div class="tab-content tab-content-dim" id="divInvoiceContent">
+<div class="tab-content tab-content-dim" id="divSaleContent">
     <!-- TAB 1: USERS -->
-    <div class="tab-pane fade show active tab-pane-dim" id="invoices" role="tabpanel">
+    <div class="tab-pane fade show active tab-pane-dim" id="Sales" role="tabpanel">
         <div class="tab-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-semibold mb-0"><i class="bi bi-tags me-2"></i>Invoices</h6>
-                <button class="btn btn-outline-primary btn-sm" id="openInvoiceFormBtn" onclick="document.getElementById('AddInvoiceDialog').showModal()">
-                    <i class="bi bi-plus-circle me-1"></i>Add Invoice
+                <h6 class="fw-semibold mb-0"><i class="bi bi-cart-plus me-2"></i>Sales</h6>
+                <button class="btn btn-outline-primary btn-sm" id="openSaleFormBtn" onclick="document.getElementById('AddSaleDialog').showModal()">
+                    <i class="bi bi-plus-circle me-1"></i>Add Sale
                 </button>
             </div>
             <!-- DATATABLES -->
             <div class="table-container">
-            <table class="table darkTable" id="invoicesTable">
+            <table class="table darkTable" id="SalesTable">
                 <thead>
                     <tr>
                     <th>SN</th>
-                    <th>InvoiceDate</th>
-                    <th>InvoiceNumber</th>
+                    <th>Date</th>
+                    <th>Customer</th>
                     <th>Category</th>
                     <th>Unit</th>
                     <th class="text-end">Cost</th>
@@ -59,11 +59,11 @@
                 {
                             <tr>
                               <td>@count</td>
-                        <td>@i.InvoiceDate.ToString("yyyy-MMM-dd HH:mm:ss")</td>
-                        <td class="text-muted small">@i.InvoiceNumber</td>
+                        <td>@i.SaleDate.ToString("yyyy-MMM-dd HH:mm:ss")</td>
+                        <td class="text-muted small">@i.SaleNumber</td>
                         <td class="ellipsed-text">
                           
-                       @i.Customer
+                       @i.WalkInCustomer
                         </td>
                         <td>
             
@@ -71,7 +71,7 @@
                         <td class="small"></td>
                         <td class="text-end">@i.AmountPaid.ToString("N2")</td>
                         <td class="text-end fw-semibold">@i.AmountDue.ToString("N2")</td>
-                        <td class="text-end">@i.DiscountAmount.ToString("N2")</td>
+                        <td class="text-end">@i.Discount.ToString("N2")</td>
                         <td class="text-end">
                        
                         </td>
@@ -150,7 +150,7 @@
         };
     }
       document.addEventListener("DOMContentLoaded", (function() {
-          $('#invoicesTable').DataTable({
+          $('#SalesTable').DataTable({
             pageLength: 5,
             lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
             order: [[4, 'desc']],
@@ -159,11 +159,11 @@
             ],
             language: {
               search: "Search:",
-              lengthMenu: "Show _MENU_ invoices",
-              info: "Showing _START_ to _END_ of _TOTAL_ invoices",
-              infoEmpty: "No invoice found",
-              infoFiltered: "(filtered from _MAX_ total invoices)",
-              zeroRecords: "No invoice found"
+              lengthMenu: "Show _MENU_ sales",
+              info: "Showing _START_ to _END_ of _TOTAL_ sales",
+              infoEmpty: "No sale found",
+              infoFiltered: "(filtered from _MAX_ total sales)",
+              zeroRecords: "No sale found"
             },
              dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>' +
                '<"row"<"col-sm-12"tr>>' +
@@ -172,7 +172,7 @@
 
 </script>
 }
- @await Component.InvokeAsync(nameof(AddInvoice))
+ @await Component.InvokeAsync(nameof(AddSale))
 <dialog id="EditMemoDialog"><div id="EditMemoDialogContent"></div></dialog>
 
 

@@ -1,17 +1,17 @@
 ﻿@using OSPPOS.Models
-@model OSPPOS.ViewModels.AddInvoiceVM;
+@model OSPPOS.ViewModels.AddSaleVM;
 
-<dialog id="AddInvoiceDialog">
+<dialog id="AddSaleDialog">
     
         <div class="modal-header-custom">
             <h6><i class="fas fa-fw fa-cash-register"></i>New Sale</h6>
-            <button type="button" class="btn-close-custom" onclick="document.getElementById('AddInvoiceDialog').close()">
+            <button type="button" class="btn-close-custom" onclick="document.getElementById('AddSaleDialog').close()">
                 <i class="fas fa-times"></i>Close
             </button>
         </div>
 
-    @using (Html.BeginForm("AddInvoice", "Invoice", FormMethod.Post,
-        new { id = "addInvoiceForm" }))
+    @using (Html.BeginForm("AddSale", "Sale", FormMethod.Post,
+        new { id = "addSaleForm" }))
     {
         @Html.AntiForgeryToken()
 
@@ -41,25 +41,36 @@
                                 <div class="col-md-6" id="creditCustomerGroup">
                                     <select id="customerSelect" 
                                             class="form-select-dark"
-                                            onchange="onCustomerChange(this)" asp-for="CustomerId" asp-items="Model.Customers">
+                                            onchange="onCustomerChange(this)" @* asp-for="CustomerId" asp-items="Model.Customers" *@>
                                         <option value="">-- select customer --</option>
                            
                                     </select>
                                     </div>
                      
 
-                                <!-- Due date (credit only) -->
+                      @*           <!-- Due date (credit only) -->
                                 <div class="col-md-6" id="dueDateGroup">
                                             <span style="color:#6A6F80">Due Date</span>
                                     <input type="date" name="DueDate" id="dueDate" asp-for=@Model.DueDate
                                            class="did-floating-input text-end" style="width:150px" asp-format="{0:dd/MMM/yyyy}" />  
                                          
                            
+                                </div> *@
+                                <!-- Credit info strip -->
+                                <div class="col-md-6" id="creditInfo"
+                                     style="display:block">
+                                    <span style="color:#6A6f80">Limit:</span>
+                                    <strong id="ciLimit" class="small">—</strong>
+                                    &nbsp;|&nbsp;
+                                    <span style="color:#6A6f80">Owes:</span>
+                                    <strong id="ciDebt" class="text-danger small">—</strong>
+                                    &nbsp;|&nbsp;
+                                    <span style="color:#6A6f80">Available:</span>
+                                    <strong id="ciAvail" class="small">—</strong>
                                 </div>
-                         
                             </div>
                             <!-- Credit info strip -->
-                            <div id="creditInfo" class="mb-2 p-2"
+                        @*     <div id="creditInfo" class="mb-2 p-2"
                                  style="display:block">
                                 <span style="color:#6A6f80">Limit:</span>
                                 <strong id="ciLimit" class="small">—</strong>
@@ -69,7 +80,7 @@
                                 &nbsp;|&nbsp;
                                 <span style="color:#6A6f80">Available:</span>
                                 <strong id="ciAvail"class="small" >—</strong>
-                            </div>
+                            </div> *@
                         </div>
                     </div>
 
@@ -194,7 +205,7 @@
                  
                             
                                 <select name="PaymentMethod" id="payMethodSelect"
-                                class="form-select-dark mb-1" asp-for="@Model.PaymentMethodId" asp-items="@Model.PaymentMethods">
+                                class="form-select-dark mb-1" @* asp-for="@Model.PaymentMethodId" asp-items="@Model.PaymentMethods" *@>
                                 
                                 </select>
                           
@@ -222,7 +233,7 @@
 
                                     <!-- Floating label + input -->
                                  
-                                        <input type="number" asp-for="@Model.CreditInfo"
+                                        <input type="number" @* asp-for="@Model.CreditInfo" *@
                                                class="did-floating-input text-end" name="CashReceived"
                                            id="tenderedField" style="width:150px"
                                                placeholder=" " min="0" step="0.01" value="0" oninput="calcChange()" />

@@ -14,7 +14,7 @@ namespace OSPPOS.Models
 
             public string Type { get; set; } = "SALE"; // SALE, RESTOCK, ADJUSTMENT
         public int OrderId { get; set; }
-            public SaleOrder Order { get; set; } // SaleOrderId
+
 
             public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         }

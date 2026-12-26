@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using OSPPOS.Data;
 using OSPPOS.Models;
 using OSPPOS.ViewModels;
-using System.Reflection.Metadata.Ecma335;
 
 namespace OSPPOS.ViewComponents
 {
@@ -34,11 +33,11 @@ namespace OSPPOS.ViewComponents
                 .ThenBy(p => p.Name)
                 .ToListAsync();
 
-            AddSaleOrderVM addSaleVM = new()
+            AddSaleVM addSaleVM = new()
             {
-                Customers = new SelectList(customers, nameof(Customer.CustomerId), nameof(Customer.Name)),
-                CreditInfo = creditCustomers,
-                Products = products
+                //Customers = new SelectList(customers, nameof(Customer.CustomerId), nameof(Customer.Name)),
+                //CreditInfo = creditCustomers,
+                //Products = products
             };
 
             return View(addSaleVM);

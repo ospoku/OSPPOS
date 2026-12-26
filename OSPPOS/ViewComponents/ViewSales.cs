@@ -6,7 +6,7 @@ using OSPPOS.ViewModels;
 namespace OSPPOS.ViewComponents
 {
 
-    public class ViewInvoices(XContext ctx) : Microsoft.AspNetCore.Mvc.ViewComponent
+    public class ViewSales(XContext ctx) : Microsoft.AspNetCore.Mvc.ViewComponent
     {
    
         public IViewComponentResult Invoke()
@@ -14,17 +14,17 @@ namespace OSPPOS.ViewComponents
             var invoiceList = ctx.Invoices
                 .ToList();
 
-            var result = invoiceList.Select(i => new ViewInvoicesVM
+            var result = invoiceList.Select(i => new ViewSalesVM
             {
-      Customer=i.Customer,
+
       Discount=i.Discount,
       CustomerId=i.CustomerId,
-      WalkInCustomerName=i.WalkInCustomerName,
-      DueDate=i.DueDate,
-      InvoiceDate=i.InvoiceDate,
-      InvoiceNumber=i.InvoiceNumber,
-      Items=i.Items,
-      Payments=i.Payments
+ 
+      //DueDate=i.DueDate,
+      //InvoiceDate=i.InvoiceDate,
+      //InvoiceNumber=i.InvoiceNumber,
+
+   
             }).ToList();
 
             return View(result);

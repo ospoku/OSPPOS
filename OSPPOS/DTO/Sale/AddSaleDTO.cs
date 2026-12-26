@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 
-namespace OSPPOS.DTO.Invoice
+namespace OSPPOS.DTO.Sale
 {
-    public class AddInvoiceDTO
+    public class AddSaleDTO
     {    // Select Lists
-        public DateTime InvoiceDate { get; set; }
+        public DateTime SaleDate { get; set; }
         public DateTime DueDate { get; set; }
    
   
@@ -13,9 +13,9 @@ namespace OSPPOS.DTO.Invoice
     
         public int CustomerId { get; set; }
 
-        public List<AddInvoiceItemDTO> Items { get; set; } = [];
+        public List<AddSaleItemDTO> Items { get; set; } = [];
         public string? Notes { get; set; }
-        public string InvoiceNumber { get; set; } = string.Empty;
+        public string SaleNumber { get; set; } = string.Empty;
         public decimal Discount { get; set; }
        public string WalkInCustomer { get; set; } = string.Empty;
 

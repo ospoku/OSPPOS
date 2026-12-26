@@ -1,6 +1,6 @@
-﻿namespace OSPPOS.DTO.Invoice
+﻿namespace OSPPOS.DTO.Sale
 {
-    public class AddInvoiceItemDTO
+    public class AddSaleItemDTO
     {
         public int ProductId { get; set; }
         public string? Description { get; set; }

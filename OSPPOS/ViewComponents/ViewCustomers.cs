@@ -20,7 +20,7 @@ namespace OSPPOS.ViewComponents
                 CreditLimit =c.CreditLimit, 
                 AllowCredit =c.AllowCredit,
                 IsActive =c.IsActive,  
-                SaleOrders =c.SaleOrders.Select(s=>s.OrderNumber).ToList(), 
+                //Sales =c.SaleOrders.Select(s=>s.OrderNumber).ToList(), 
                 Payments=c.Payments,
  
 }).ToList();

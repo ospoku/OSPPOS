@@ -21,8 +21,6 @@ public class ReportsController : Controller
         return View(vm);
     }
 
-    public async Task<IActionResult> Stock() =>
-        View(await _reports.GetStockReportAsync());
 
     public async Task<IActionResult> Debtors() =>
         View(await _reports.GetDebtorReportAsync());

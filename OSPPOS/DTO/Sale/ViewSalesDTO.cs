@@ -1,11 +1,13 @@
-﻿
-using OSPPOS.Models;
+﻿using OSPPOS.Models;
 
-namespace OSPPOS.DTO.Invoice
+namespace OSPPOS.DTO.Sale
 {
-    public class ViewInvoicesDTO
+    public class ViewSalesDTO
     {
-       public int CategoryId { get; set; }
+        internal DateTime SaleDate;
+        internal string SaleNumber;
+
+        public int CategoryId { get; set; }
         public string? Notes { get; set; } = string.Empty;
        public DateTime? DueDate { get; set; }
         public string InvoiceNumber { get; set; } = string.Empty;
@@ -22,8 +24,8 @@ namespace OSPPOS.DTO.Invoice
 
 
         // Relationships
-        public ICollection<InvoiceItem> Items { get; set; } = [];
-        public ICollection<OSPPOS.Models.Payment> Payments { get; set; } = [];
+        public ICollection<SaleItem> Items { get; set; } = [];
+        public ICollection<Models.Payment> Payments { get; set; } = [];
 
         // Discounts
         public decimal Discount { get; set; } = 0;

@@ -11,12 +11,12 @@ namespace OSPPOS.ViewModels
     public class ViewSalesVM
     {
         public int? CustomerId { get; set; }
-        public string OrderNumber { get; set; }
+        public string SaleNumber { get; set; }
         public DateTime OrderDate { get; set; }
         public string CustomerName { get; set; }
-        public string? WalkInCustomerName { get; set; }
+        public string? WalkInCustomer { get; set; }
         public string SaleType { get; set; }
-        public DateTime? DueDate { get; set; }
+        public DateTime SaleDate { get; set; }
         public string Status { get; set; }
         public decimal TotalAmount { get; set; }
         public decimal AmountPaid { get; set; }
