@@ -7,7 +7,7 @@ using OSPPOS.ViewModels;
 
 namespace OSPPOS.ViewComponents
 {
-    public class AddSale(XContext ctx) : Microsoft.AspNetCore.Mvc.ViewComponent
+    public class AddSale(XContext ctx) : ViewComponent
     {
 
 
@@ -35,9 +35,9 @@ namespace OSPPOS.ViewComponents
 
             AddSaleVM addSaleVM = new()
             {
-                //Customers = new SelectList(customers, nameof(Customer.CustomerId), nameof(Customer.Name)),
-                //CreditInfo = creditCustomers,
-                //Products = products
+                Customers = new SelectList(customers, nameof(Customer.CustomerId), nameof(Customer.Name)),
+                CreditInfo = creditCustomers,
+               Products = products
             };
 
             return View(addSaleVM);

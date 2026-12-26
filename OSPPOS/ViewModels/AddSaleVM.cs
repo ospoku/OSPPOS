@@ -29,11 +29,19 @@ namespace OSPPOS.ViewModels
   
         public decimal InitialPayment { get; set; } = 0;
 
-        public Enums.PaymentMethod PaymentMethod { get; set; } 
+        public Enums.PaymentMethod PaymentMethod { get; set; }
 
-         
-        }
+
+ 
+           public SelectList PaymentMethods { get; set; }
+  
+
+
+        
+
+
     }
+}
 
 
 
