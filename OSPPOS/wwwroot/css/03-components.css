@@ -6,74 +6,85 @@
 .card-custom {
     border: 1px solid #2d323a;
     border-radius: 10px;
-    background: #1e2229!important;
+    background: #1e2229;
     transition: all 0.3s ease;
 }
 
+<<<<<<< HEAD
    .card-custom:hover {
+=======
+    .card-custom:hover {
+>>>>>>> parent of 235a144 (fixing settings form)
         border-color: #3d424a;
         box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
     }
 
 .card-header-custom {
+<<<<<<< HEAD
     padding: 0.75rem 1rem!important;
     background: transparent!important;
     border-bottom: 1px solid #2d323a!important;
+=======
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border-bottom: 1px solid #2d323a;
+>>>>>>> parent of 235a144 (fixing settings form)
 }
 
- div.card-header-custom h6 {
+    .card-header-custom h6 {
         font-weight: 600;
         color: #e4e6eb;
         margin: 0;
         font-size: 0.9rem;
     }
 
-       div.card-header-custom h6 i {
+        .card-header-custom h6 i {
             color: #667eea;
             margin-right: 8px;
         }
 
-div.card-body-custom {
+.card-body-custom {
     padding: 1rem;
 }
 
-div.card-custom::-webkit-scrollbar
+.card-custom::-webkit-scrollbar
  {
     width: 6px;
 }
 
-div.card-custom::-webkit-scrollbar-track
+.card-custom::-webkit-scrollbar-track
  {
     background: #1a1d23;
     border-radius: 10px;
 }
 
-div.card-custom::-webkit-scrollbar-thumb
+.card-custom::-webkit-scrollbar-thumb
  {
     background: #3d424a;
     border-radius: 10px;
 }
 
-    div .card-custom::-webkit-scrollbar-thumb:hover {
+    .card-custom::-webkit-scrollbar-thumb:hover
+     {
         background: #4d525a;
     }
 
 
-div.card-body::-webkit-scrollbar {
+.card-body::-webkit-scrollbar {
     width: 6px;
 }
 
-div.card-body::-webkit-scrollbar-track {
+.card-body::-webkit-scrollbar-track {
     background: #1a1d23;
     border-radius: 10px;
 }
 
-div.card-body::-webkit-scrollbar-thumb {
+.card-body::-webkit-scrollbar-thumb {
     background: #3d424a;
     border-radius: 10px;
 }
 
-    div .card-body::-webkit-scrollbar-thumb:hover {
+    .card-body::-webkit-scrollbar-thumb:hover {
         background: #4d525a;
     }
 
@@ -179,6 +190,7 @@ div.card-body::-webkit-scrollbar-thumb {
     border: 1.5px solid #2d323a;
     border-radius: 8px;
     font-size: 0.95rem;
+<<<<<<< HEAD
     background: #1a1d23 !important;
     color: #e4e6eb;
     outline: none;
@@ -195,6 +207,34 @@ div.card-body::-webkit-scrollbar-thumb {
 .did-floating-label {
     position: absolute;
     top: 50%;
+=======
+    transition: all 0.3s ease;
+    background: #1a1d23;
+    color: #e4e6eb;
+}
+
+    .did-floating-input:focus {
+        border-color: #667eea;
+        outline: 0;
+        background: #1e2229;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    }
+        .did-floating-input:focus ~ .did-floating-label {
+            top: -10px;
+            font-size: 13px;
+            background: #1e2229;
+        }
+    .did-floating-input::placeholder {
+        color: #6c757d;
+    }
+    .did-floating-input:not(:placeholder-shown) ~ .did-floating-label {
+        top: -10px;
+        font-size: 13px;
+    }
+.did-floating-label {
+    position: absolute;
+    top: 10px;
+>>>>>>> parent of 235a144 (fixing settings form)
     left: 12px;
     transform: translateY(-50%);
     background: #1a1d23;
