@@ -1,9 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OSPPOS.Data;
-using OSPPOS.Enums;
-using OSPPOS.Models;
 using OSPPOS.ViewModels;
-using System.ComponentModel.DataAnnotations;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.ViewComponents
 {

@@ -1,11 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Models;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace OSPPOS.ViewModels
 {
-    public class AddCustomerVM
+    public class AddCustomerDTO
     {
        
         public  string Name { get; set; } = string.Empty;

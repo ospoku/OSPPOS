@@ -1,9 +1,6 @@
-﻿using DocumentFormat.OpenXml.Bibliography;
-using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
-using DocumentFormat.OpenXml.Spreadsheet;
-using Microsoft.AspNetCore.Mvc;
-using OSPPOS.Data;
+﻿using Microsoft.AspNetCore.Mvc;
 using OSPPOS.ViewModels;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.ViewComponents
 {

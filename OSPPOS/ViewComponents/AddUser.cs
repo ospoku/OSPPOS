@@ -1,24 +1,17 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using OSPPOS.Models;
-using OSPPOS.Data;
 using OSPPOS.ViewModels;
+using OSPPOS_Infrastructure.Data;
+using OSPPOS_Domain.Models;
 
 namespace OSPPOS.ViewComponents
 {
-    public class AddUser: Microsoft.AspNetCore.Mvc.ViewComponent
+    public class AddUser(XContext PrintContext, UserManager<AppUser> userManager, RoleManager<AppRole> roleManager) : Microsoft.AspNetCore.Mvc.ViewComponent
     {
-        public readonly XContext prx;
-        public readonly UserManager<AppUser> usm;
-        public readonly RoleManager<AppRole> rmg;
-
-        public AddUser(XContext PrintContext,UserManager<AppUser> userManager, RoleManager<AppRole> roleManager)
-        {
-            usm = userManager;
-            prx = PrintContext;
-            rmg = roleManager;
-        }
+        public readonly XContext prx = PrintContext;
+        public readonly UserManager<AppUser> usm = userManager;
+        public readonly RoleManager<AppRole> rmg = roleManager;
 
         public IViewComponentResult Invoke()
         {

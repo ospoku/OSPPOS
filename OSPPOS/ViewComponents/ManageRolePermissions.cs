@@ -1,20 +1,10 @@
-﻿
-using DMX.Constants;
-
-
-using OSPPOS.Helpers;
-
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.DataProtection;
+﻿using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using System.Web;
-using OSPPOS.Models;
-using OSPPOS.Data;
 using OSPPOS.ViewModels;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 namespace OSPPOS.ViewComponents
 {
     //public class ManageRolePermissions(RoleManager<AppRole>roleManager, XContext xContext) : ViewComponent

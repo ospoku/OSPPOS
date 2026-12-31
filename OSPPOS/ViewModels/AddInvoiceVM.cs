@@ -1,12 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Enums;
-using OSPPOS.Models;
-using System.ComponentModel.DataAnnotations;
-
-
-
-namespace OSPPOS.ViewModels
+﻿namespace OSPPOS.ViewModels
 {
     //public class AddSaleVM
     //{

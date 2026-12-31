@@ -1,42 +1,37 @@
-﻿using AspNetCoreHero.ToastNotification.Abstractions;
+﻿
+using AspNetCoreHero.ToastNotification.Abstractions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using OSPPOS.DTO.Customer;
-using OSPPOS.DTO.Product;
-using OSPPOS.Interfaces;
-using OSPPOS.Models;
-using OSPPOS.Services;
-using OSPPOS.ViewComponents;
+using Microsoft.EntityFrameworkCore;
 using OSPPOS.ViewModels;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.Controllers
 {
     [Authorize]
-    public class CustomerController(ICustomerService customerService, INotyfService notyf) : Controller
+    public class CustomerController(
+        XContext context,
+        INotyfService notyf) : Controller
     {
-
-
-        public async Task< IActionResult> ViewCustomers(ViewCustomersDTO viewCustomersDTO)
+        public async Task<IActionResult> ViewCustomers(
+            ViewCustomersDTO ViewCustomersDTO)
         {
-            var customers = await customerService.ViewCustomersAsync(viewCustomersDTO);
+            var customers = await context.Customers
+                .AsNoTracking()
+                .ToListAsync();
 
-      
             if (customers == null || customers.Count == 0)
             {
                 notyf.Error("Failed to display customers. Please try again.");
                 return ViewComponent(nameof(ViewCustomers));
             }
 
-
-
             return ViewComponent(nameof(ViewCustomers), customers);
-
         }
 
-        
-
         [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> AddCustomer(AddCustomerVM vm)
+        public async Task<IActionResult> AddCustomer(AddCustomerDTO addCustomerDTO)
         {
             if (!ModelState.IsValid)
             {
@@ -44,40 +39,57 @@ namespace OSPPOS.Controllers
                 return ViewComponent(nameof(ViewCustomers));
             }
 
-            var result = await customerService.AddCustomerAsync(vm, User);
-
-            if (!result)
+            var customer = new Customer
             {
-                notyf.Error("Failed to add customer.");
-                return ViewComponent(nameof(ViewCustomers), new { vm });
-            }
+                Address= addCustomerDTO.Address,
+                AllowCredit = addCustomerDTO.AllowCredit,
+                IsActive = addCustomerDTO.IsActive,
+                Email=addCustomerDTO.Email,
+            };
+
+            await context.Customers.AddAsync(customer);
+            await context.SaveChangesAsync();
 
             notyf.Success("Customer added successfully.");
+
             return RedirectToAction(nameof(ViewCustomers));
         }
 
         [HttpGet]
         public IActionResult EditCustomer(Guid id)
-            => ViewComponent(nameof(EditCustomer), id);
+        {
+            return ViewComponent(nameof(EditCustomer), id);
+        }
 
-        [HttpPost]
+        [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> EditCustomerAsync(Customer customer)
         {
-            var result = await customerService.UpdateCustomerAsync(customer);
-
-            if (!result)
+            if (!ModelState.IsValid)
             {
-                notyf.Error("Update failed.");
+                notyf.Error("Invalid customer information.");
                 return ViewComponent(nameof(ViewCustomers));
             }
 
+            var existingCustomer = await context.Customers
+                .FirstOrDefaultAsync(x => x.CustomerId == customer.CustomerId);
+
+            if (existingCustomer == null)
+                return NotFound();
+
+            // Update the relevant properties.
+            context.Entry(existingCustomer).CurrentValues.SetValues(customer);
+
+            await context.SaveChangesAsync();
+
             notyf.Success("Record updated.");
+
             return RedirectToAction(nameof(ViewCustomers));
         }
 
         public async Task<IActionResult> Statement(int id)
         {
-            var customer = await customerService.GetCustomerStatementAsync(id);
+            var customer = await context.Customers
+                .FirstOrDefaultAsync(x => x.CustomerId == id);
 
             if (customer == null)
                 return NotFound();

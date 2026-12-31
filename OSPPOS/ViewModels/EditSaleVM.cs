@@ -1,4 +1,4 @@
-﻿using OSPPOS.Models;
+﻿using OSPPOS_Domain.Models;
 
 namespace OSPPOS.ViewModels
 {
@@ -17,6 +17,13 @@ namespace OSPPOS.ViewModels
         public decimal CashReceived { get; set; } = 0;
         public PaymentMethod PaymentMethod { get; set; } 
         public string? PaymentReference { get; set; }
+        public DateTime SaleDate { get; set; }
+        public decimal TotalAmount { get;   set; }
+        public string InvoiceNumber { get; set; }
+        public int Id { get;  set; }
+        public int Tax { get; set; }
+
+  
     }
 }
 

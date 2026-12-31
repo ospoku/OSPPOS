@@ -1,16 +1,8 @@
-﻿using DMX.Constants;
-
-using OSPPOS.Helpers;
-using DMX.Models;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using OSPPOS.Data;
-using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Infrastructure.Data;
+using OSPPOS_Domain.Models;
 
 namespace OSPPOS.ViewComponents
 {

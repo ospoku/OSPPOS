@@ -1,16 +1,10 @@
 using AspNetCoreHero.ToastNotification;
 using AspNetCoreHero.ToastNotification.Extensions;
-
-using OSPPOS.Helpers;
-using DMX.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
-using OSPPOS.Models;
-using OSPPOS.Data;
-using OSPPOS.Services;
-using OSPPOS.Interfaces;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
+
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,17 +14,7 @@ string? settingsMail = builder.Configuration["Settings:AppEmail"];
 builder.Services.AddControllersWithViews();
 builder.Services.AddMvc();
 
-builder.Services.AddScoped<IMessageService, MessageService>();
 
-builder.Services.AddScoped<EntityService>();
-builder.Services.AddScoped<AssignmentService>();
-
-builder.Services.AddScoped<IProductService, ProductService>();
-builder.Services.AddScoped<IReportService, ReportService>();
-
-builder.Services.AddScoped<ISaleService, SaleService>(); 
-builder.Services.AddScoped<ICustomerService, CustomerService>();
-builder.Services.AddScoped<EmailService>();
 
 builder.Services.AddAuthentication(options =>
 {

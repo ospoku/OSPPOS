@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using OSPPOS.Data;
-using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.ViewComponents
 {

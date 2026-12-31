@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Data;
 using OSPPOS.ViewModels;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.ViewComponents
 {
@@ -11,18 +10,17 @@ namespace OSPPOS.ViewComponents
    
         public IViewComponentResult Invoke()
         {
-            var invoiceList = ctx.Invoices
+            var saleList = ctx.Sales
                 .ToList();
 
-            var result = invoiceList.Select(i => new ViewSalesVM
+            var result = saleList.Select(i => new ViewSalesVM
             {
 
       Discount=i.Discount,
       CustomerId=i.CustomerId,
  
-      //DueDate=i.DueDate,
-      //InvoiceDate=i.InvoiceDate,
-      //InvoiceNumber=i.InvoiceNumber,
+    AmountDue=i.AmountDue,
+    
 
    
             }).ToList();

@@ -4,6 +4,7 @@ using DMX.Models;
 using Microsoft.AspNetCore.Identity;
 using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Domain.Models;
 
 namespace OSPPOS.Helpers
 {

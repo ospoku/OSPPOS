@@ -1,10 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-
-using OSPPOS.Models;
-
-using OSPPOS.Data;
+﻿using Microsoft.AspNetCore.Mvc;
 using OSPPOS.ViewModels;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.ViewComponents
 {

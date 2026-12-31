@@ -139,12 +139,13 @@
 @using OSPPOS.ViewComponents
 
  <div class="d-flex justify-content-center">
-<<<<<<< HEAD:OSPPOS/Views/Settings/Components/EditOrganization/Default.cshtml
+
     <div class="col-md-8 col-lg-6">
         <div class="card-custom">
             <div class="card-header-custom">
             <h6 class="mb-0">
-=======
+                </h6>
+                </div>
     <div class="col-md-8 col-lg-6" style="border: 1px solid #2d323a;border-radius: 10px;background: #1e2229;transition: all 0.3s ease;">
         <div  style=" padding: 0.75rem 1rem;
         background: transparent;
@@ -153,17 +154,17 @@
             color: #e4e6eb;
             margin: 0;
             font-size: 0.9rem;">
->>>>>>> parent of 235a144 (fixing settings form):OSPPOS/Views/Settings/Components/Organization/Default.cshtml
+
                 <i class="bi bi-building"></i> Organization Details
             </h6>
         </div>
-        @using (Html.BeginForm("UpdateOrganization", "Home", FormMethod.Post, new { id = "organizationForm" } ))
-        {
+                        @using (Html.BeginForm("UpdateOrganization", "Home", FormMethod.Post, new { id = "organizationForm" }))
+                        {
 
-                    <div class="card-body-custom">
+                            <div class="card-body-custom">
 
                 <!-- Basic Information -->
-<<<<<<< HEAD:OSPPOS/Views/Settings/Components/EditOrganization/Default.cshtml
+
                 <div class="did-floating-label-content">
                     <input type="text" class="did-floating-input" id="orgName" name="OrganizationName" placeholder=" " required />
                     <label for="orgName" class="did-floating-label">Organization Name <span class="text-danger">*</span></label>
@@ -174,7 +175,6 @@
                     <input type="email" class="did-floating-input" id="orgEmail" name="Email"
                            placeholder=" " required/>
                     <label for="orgEmail" class="did-floating-label">Email Address <span class="text-danger">*</span></label>
-=======
                 <div style="   position: relative;
         margin-bottom: 1.5rem;">
                     <input type="text" style="    width: 100%;
@@ -198,7 +198,7 @@
         font-weight: 500;
         -moz-transition: 0.2s ease all;
         -webkit-transition: 0.2s ease all;">Organization Name <span class="text-danger">*</span></label>
->>>>>>> parent of 235a144 (fixing settings form):OSPPOS/Views/Settings/Components/Organization/Default.cshtml
+
                 </div>
 
                 <div style="     position: relative;
@@ -335,13 +335,13 @@
                 </div>
                 <!-- Form Actions -->
                 <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
-                    <button type="button" class="btn btn-outline-secondary" onclick="window.history.back()">
+                    <button type="button" class="btn btn-secondary" onclick="window.history.back()">
                         <i class="bi bi-x-circle"></i> Cancel
                     </button>
-                    <button type="reset" class="btn btn-outline-warning">
+                    <button type="reset" class="btn btn-warning">
                         <i class="bi bi-arrow-counterclockwise"></i> Reset
                     </button>
-                    <button type="submit" class="btn btn-outline-primary">
+                    <button type="submit" class="btn btn-primary">
                         <i class="bi bi-save"></i> Save Organization
                     </button>
                 </div>
@@ -350,12 +350,12 @@
           
     
     }
-    </div>
+    </div>}
  </div> 
-<<<<<<< HEAD:OSPPOS/Views/Settings/Components/EditOrganization/Default.cshtml
+
  
  </div>
-=======
->>>>>>> parent of 235a144 (fixing settings form):OSPPOS/Views/Settings/Components/Organization/Default.cshtml
+ </div>
+ </div>
 
 

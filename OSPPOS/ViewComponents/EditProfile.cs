@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Domain.Models;
 
 namespace OSPPOS.ViewComponents
 {

@@ -2,11 +2,11 @@
 
 
 using Microsoft.AspNetCore.Identity;
-using OSPPOS.Models;
-using OSPPOS.Data;
 
 using OSPPOS.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using OSPPOS_Infrastructure.Data;
+using OSPPOS_Domain.Models;
 
 namespace OSPPOS.ViewComponents
 {

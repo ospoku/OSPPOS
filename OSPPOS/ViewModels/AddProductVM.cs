@@ -3,11 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using OSPPOS.Models;
 using System.ComponentModel.DataAnnotations;
 
-
-
-
-
-
 namespace OSPPOS.ViewModels
 {
     public class AddProductVM

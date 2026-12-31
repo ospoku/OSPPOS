@@ -4,9 +4,10 @@ using Microsoft.AspNetCore.Mvc;
 
 using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Domain.Models;
 
 
-namespace DMX.ViewComponents
+namespace OSPPOS.ViewComponents
 {
     public class EditUser(UserManager<AppUser> userManager, RoleManager<AppRole> rolManager, IDataProtectionProvider provider) : ViewComponent
     {

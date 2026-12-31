@@ -1,101 +1,232 @@
 ﻿using AspNetCoreHero.ToastNotification.Abstractions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using OSPPOS.DTO.Sale;
-using OSPPOS.Interfaces;
-using System.Security.Claims;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using OSPPOS.ViewModels;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.Controllers
 {
     [Authorize]
-    public class SaleController(
-        INotyfService notyf,
-        ISaleService SaleService) : Controller
+    public class SaleController(XContext ctx, INotyfService notyf) : Controller
     {
-        public async Task<IActionResult> ViewSales(ViewSalesDTO dto)
+        // GET: list sales
+        public async Task<IActionResult> ViewSales(ViewSalesVM viewSalesVM)
         {
-            var Sales = await SaleService.ViewSalesAsync(dto);
-            return ViewComponent(nameof(ViewSales), Sales);
+            var query = ctx.Sales
+                .Include(s => s.Customer)          // adjust navigation properties as needed
+                .Include(s => s.SaleItems)
+                   
+                .AsQueryable();
+
+            // Optional filters from ViewSalesVM
+            // if (viewSalesVM.FromDate.HasValue)
+            //     query = query.Where(s => s.SaleDate >= viewSalesVM.FromDate.Value);
+            // if (viewSalesVM.ToDate.HasValue)
+            //     query = query.Where(s => s.SaleDate <= viewSalesVM.ToDate.Value);
+            // if (!string.IsNullOrWhiteSpace(viewSalesVM.SearchTerm))
+            //     query = query.Where(s => s.InvoiceNumber.Contains(viewSalesVM.SearchTerm)
+            //                           || s.Customer.Name.Contains(viewSalesVM.SearchTerm));
+
+            var sales = await query
+                .OrderByDescending(s => s.SaleDate)
+                .ToListAsync();
+
+            return ViewComponent(nameof(ViewSales), sales);
         }
 
+        // GET: show add form (optional – if you have a separate page)
+        public IActionResult AddSale()
+        {
+            return View(new AddSaleVM());
+        }
+
+        // POST: create sale
         [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> AddSale(AddSaleDTO dto)
-        {
-            var result = await SaleService.AddSaleAsync(dto, User);
-
-            if (!result.Success)
-            {
-                notyf.Error("Failed to add Sale.");
-                return ViewComponent(nameof(ViewSales));
-            }
-
-            notyf.Success("Sale added successfully.");
-            return ViewComponent(nameof(ViewSales), result);
-        }
-
-        // ✅ EDIT (GET)
-        public async Task<IActionResult> Edit(int id)
-        {
-            var Sale = await SaleService.GetSaleForEditAsync(id);
-
-            if (Sale == null)
-            {
-                notyf.Error("Sale not found.");
-                return NotFound();
-            }
-
-            return View(Sale); // usually a DTO/ViewModel
-        }
-
-        // ✅ EDIT (POST)
-        [HttpPost, ValidateAntiForgeryToken]
-  
-        public async Task<IActionResult> Edit(UpdateSaleDTO dto)
+        public async Task<IActionResult> AddSale(AddSaleVM model)
         {
             if (!ModelState.IsValid)
             {
-                return View(dto);
+                return View(model);   // or return ViewComponent if you prefer modal style
             }
 
-            var result = await SaleService.UpdateSaleAsync(dto, User);
-
-            if (!result)
+            try
             {
-                notyf.Error("Failed to update Sale.");
-                return View(dto);
-            }
+                var sale = new Sale
+                {
+                    // Map the properties you need
+                    CustomerId = model.CustomerId,
+                    SaleDate = model.SaleDate ?? DateTime.Now,
+                 
+                    Discount = model.Discount,
+                  
+                    Notes = model.Notes,
+                   
+                    // Add other fields as required by your Sale model
+                };
 
-            notyf.Success("Sale updated successfully.");
-            return RedirectToAction(nameof(ViewSales));
+                // If you have line items
+                if (model.Items != null && model.Items.Any())
+                {
+                    foreach (var item in model.Items)
+                    {
+                        sale.SaleItems.Add(new SaleItem
+                        {
+                            ProductId = item.ProductId,
+                            Quantity = item.Quantity,
+                            UnitPrice = item.UnitPrice,
+                            Discount = item.Discount,
+                            // etc.
+                        });
+                    }
+                }
+
+                ctx.Sales.Add(sale);
+                await ctx.SaveChangesAsync();
+
+                notyf.Success("Sale added successfully.");
+                return RedirectToAction(nameof(ViewSales));
+            }
+            catch (Exception)
+            {
+                notyf.Error("Failed to add Sale. Please try again.");
+                return View(model);
+            }
         }
 
-        public async Task<IActionResult> GetSale(int id)
+        // GET: edit form
+        public async Task<IActionResult> Edit(int id)
         {
-            var Sale = await SaleService.GetSaleAsync(id);
+            var sale = await ctx.Sales
+                .Include(s => s.SaleItems)
+                .FirstOrDefaultAsync(s => s.Id == id);
 
-            if (Sale == null)
+            if (sale == null)
             {
                 notyf.Error("Sale not found.");
                 return NotFound();
             }
 
-            return View(Sale);
+            // Map to UpdateSaleVM if you prefer a ViewModel
+            var vm = new EditSaleVM
+            {
+                Id = sale.Id,
+                CustomerId = sale.CustomerId,
+                SaleDate = sale.SaleDate,
+                InvoiceNumber = sale.InvoiceNumber,
+                TotalAmount = sale.TotalAmount,
+                Discount = sale.Discount,
+                Tax = sale.Tax,
+                PaymentMethod = sale.PaymentMethod,
+                Notes = sale.Notes
+                // map items if needed
+            };
+
+            return View(vm);
         }
 
+        // POST: update sale
         [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteSale(int id)
+        public async Task<IActionResult> Edit(EditSaleVM model)
         {
-            var success = await SaleService.DeleteSaleAsync(id);
-
-            if (!success)
+            if (!ModelState.IsValid)
             {
-                notyf.Error("Failed to delete Sale.");
+                return View(model);
+            }
+
+            var sale = await ctx.Sales
+                .Include(s => s.SaleItems)
+                .FirstOrDefaultAsync(s => s.Id == model.Id);
+
+            if (sale == null)
+            {
+                notyf.Error("Sale not found.");
                 return NotFound();
             }
 
-            notyf.Success("Sale deleted.");
-            return RedirectToAction(nameof(ViewSales));
+            try
+            {
+                // Update header
+                sale.CustomerId = model.CustomerId;
+                sale.SaleDate = model.SaleDate;
+                sale.InvoiceNumber = model.InvoiceNumber;
+                sale.TotalAmount = model.TotalAmount;
+                sale.Discount = model.Discount;
+                sale.Tax = model.Tax;
+                sale.PaymentMethod = model.PaymentMethod;
+                sale.Notes = model.Notes;
+             
+
+                // Optionally clear & re-add items, or do a more sophisticated sync
+                // sale.SaleItems.Clear();
+                // ... add new items from model.Items
+
+                await ctx.SaveChangesAsync();
+
+                notyf.Success("Sale updated successfully.");
+                return RedirectToAction(nameof(ViewSales));
+            }
+            catch (Exception)
+            {
+                notyf.Error("Failed to update Sale.");
+                return View(model);
+            }
+        }
+
+        // GET: details
+        public async Task<IActionResult> GetSale(int id)
+        {
+            var sale = await ctx.Sales
+                .Include(s => s.Customer)
+                .Include(s => s.SaleItems)
+                    .ThenInclude(si => si.Product)
+                .FirstOrDefaultAsync(s => s.Id == id);
+
+            if (sale == null)
+            {
+                notyf.Error("Sale not found.");
+                return NotFound();
+            }
+
+            return View(sale);
+        }
+
+        // POST: delete
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteSale(int id)
+        {
+            var sale = await ctx.Sales
+                .Include(s => s.SaleItems)
+                .FirstOrDefaultAsync(s => s.Id == id);
+
+            if (sale == null)
+            {
+                notyf.Error("Sale not found.");
+                return NotFound();
+            }
+
+            try
+            {
+                // Soft delete example (recommended for sales)
+                // sale.IsDeleted = true;
+                // sale.DeletedAt = DateTime.Now;
+                // sale.DeletedBy = User.Identity?.Name;
+
+                // Or hard delete:
+                ctx.SaleItems.RemoveRange(sale.SaleItems);
+                ctx.Sales.Remove(sale);
+
+                await ctx.SaveChangesAsync();
+
+                notyf.Success("Sale deleted successfully.");
+                return RedirectToAction(nameof(ViewSales));
+            }
+            catch (Exception)
+            {
+                notyf.Error("Failed to delete Sale.");
+                return RedirectToAction(nameof(ViewSales));
+            }
         }
     }
 }

@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using OSPPOS.Data;
-using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.ViewComponents
 {
@@ -27,7 +27,7 @@ namespace OSPPOS.ViewComponents
             }).ToList();
 
             var products = await ctx.Products
-                .Include(p => p.Category)
+                .Include(p => p.Category).Include(p=>p.Unit)
                 .Where(p => p.IsActive && p.CurrentStock > 0)
                 .OrderBy(p => p.Category.Name)
                 .ThenBy(p => p.Name)

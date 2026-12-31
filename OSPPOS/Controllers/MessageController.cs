@@ -1,17 +1,14 @@
-﻿
-using DMX.Services;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using OSPPOS.Data;
-using OSPPOS.Models;
-using System.Threading.Tasks;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.Controllers
 {
-    public class MessageController(IMessageService messageService, UserManager<AppUser> userManager, XContext context) : Controller
+    public class MessageController( UserManager<AppUser> userManager, XContext context) : Controller
     {
-        readonly IMessageService ms = messageService;
+     
         List<Message> oMessages = [];
         readonly UserManager<AppUser> usm = userManager;
         readonly XContext ctx = context;
@@ -26,7 +23,7 @@ namespace OSPPOS.Controllers
             var Receiver =  usm.FindByIdAsync(HttpContext.User.Claims.FirstOrDefault(x => x.Type.Equals("Name")).Value);
             string ReceiverId =  Receiver.Result.UserName;
             oMessages = new List<Message>();
-            oMessages = ms.GetMessages(ReceiverId, bIsGetOnlyRead);
+       
 
 
             return Json(oMessages);

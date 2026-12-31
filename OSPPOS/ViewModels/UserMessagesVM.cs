@@ -4,9 +4,6 @@ namespace OSPPOS.ViewModels
 {
     public class UserMessagesVM
     {
-        
-
-
         public string MessageId { get; set; }
         public string Body { get; set; }
         public byte IsRead { get; set; }

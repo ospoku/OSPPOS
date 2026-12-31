@@ -6,6 +6,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="API\**" />
+    <Compile Remove="Authorization\**" />
+    <Content Remove="API\**" />
+    <Content Remove="Authorization\**" />
+    <EmbeddedResource Remove="API\**" />
+    <EmbeddedResource Remove="Authorization\**" />
+    <None Remove="API\**" />
+    <None Remove="Authorization\**" />
+  </ItemGroup>
+
  
 
   <ItemGroup>
@@ -18,9 +29,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Authorization\" />
-    <Folder Include="API\" />
     <Folder Include="wwwroot\icons\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OSPPOS-Application\OSPPOS-Application.csproj" />
+    <ProjectReference Include="..\OSPPOS-Infrastructure\OSPPOS-Infrastructure.csproj" />
   </ItemGroup>
 
   

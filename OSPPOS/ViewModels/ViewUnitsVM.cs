@@ -1,8 +1,5 @@
 ﻿using OSPPOS.Models;
 
-
-
-
 namespace OSPPOS.ViewModels
 {
     public class ViewUnitsVM

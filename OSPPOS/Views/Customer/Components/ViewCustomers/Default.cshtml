@@ -7,11 +7,12 @@
 @using OSPPOS.Models
 @using OSPPOS.ViewComponents
 @using OSPPOS.ViewModels
+@using OSPPOS_Domain.Models
 @inject UserManager<AppUser> usm;
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-@model IEnumerable<OSPPOS.ViewModels.ViewCustomersVM>;
+@model IEnumerable<OSPPOS.ViewModels.ViewCustomersDTO>;
 @inject Microsoft.AspNetCore.DataProtection.IDataProtectionProvider DataProtectionProvider
 
 @{

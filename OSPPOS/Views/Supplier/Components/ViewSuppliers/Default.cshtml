@@ -7,6 +7,7 @@
 @using Microsoft.AspNetCore.Identity
 @using OSPPOS.Models
 @using OSPPOS.ViewComponents
+@using OSPPOS_Domain.Models
 @inject UserManager<AppUser> usm;
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -39,7 +40,6 @@
                         <th>Phone</th>
                         <th>Email</th>
                         <th>Address</th>  
-                     
                         <th>Action</th>
                     </tr>
                 </thead>

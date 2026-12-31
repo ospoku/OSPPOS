@@ -10,25 +10,25 @@
     transition: all 0.3s ease;
 }
 
-<<<<<<< HEAD
-   .card-custom:hover {
-=======
+
+  
+
     .card-custom:hover {
->>>>>>> parent of 235a144 (fixing settings form)
+
         border-color: #3d424a;
         box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
     }
 
 .card-header-custom {
-<<<<<<< HEAD
+
     padding: 0.75rem 1rem!important;
     background: transparent!important;
     border-bottom: 1px solid #2d323a!important;
-=======
+
     padding: 0.75rem 1rem;
     background: transparent;
     border-bottom: 1px solid #2d323a;
->>>>>>> parent of 235a144 (fixing settings form)
+
 }
 
     .card-header-custom h6 {
@@ -190,7 +190,7 @@
     border: 1.5px solid #2d323a;
     border-radius: 8px;
     font-size: 0.95rem;
-<<<<<<< HEAD
+
     background: #1a1d23 !important;
     color: #e4e6eb;
     outline: none;
@@ -207,7 +207,7 @@
 .did-floating-label {
     position: absolute;
     top: 50%;
-=======
+
     transition: all 0.3s ease;
     background: #1a1d23;
     color: #e4e6eb;
@@ -234,7 +234,7 @@
 .did-floating-label {
     position: absolute;
     top: 10px;
->>>>>>> parent of 235a144 (fixing settings form)
+
     left: 12px;
     transform: translateY(-50%);
     background: #1a1d23;

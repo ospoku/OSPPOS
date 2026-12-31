@@ -1,8 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Enums;
-using OSPPOS.Models;
-using System.ComponentModel.DataAnnotations;
+using OSPPOS_Domain.Models;
 
 
 
@@ -29,17 +26,14 @@ namespace OSPPOS.ViewModels
   
         public decimal InitialPayment { get; set; } = 0;
 
-        public Enums.PaymentMethod PaymentMethod { get; set; }
+        public OSPPOS_Domain.Enums.PaymentMethod PaymentMethod { get; set; }
 
 
  
            public SelectList PaymentMethods { get; set; }
-  
-
-
-        
-
-
+        public DateTime? SaleDate { get; internal set; }
+        public object InvoiceNumber { get; internal set; }
+        public decimal TotalAmount { get; internal set; }
     }
 }
 

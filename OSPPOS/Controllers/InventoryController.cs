@@ -1,19 +1,15 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Data;
-using OSPPOS.Interfaces;
-using OSPPOS.ViewComponents;
+using OSPPOS_Infrastructure.Data;
 
 
 namespace OSPPOS.Controllers;
 
 [Authorize]
-public class InventoryController(XContext db, IReportService report) : Controller
+public class InventoryController(XContext db) : Controller
 {
     private readonly XContext ctx = db;
-    private readonly IReportService reports = report;
+ 
 
 
 

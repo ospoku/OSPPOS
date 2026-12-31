@@ -1,32 +1,24 @@
 ﻿using AspNetCoreHero.ToastNotification.Abstractions;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using OSPPOS.Data;
 using OSPPOS.Helpers;
-using OSPPOS.Models;
-using OSPPOS.Services;
 using OSPPOS.ViewModels;
-using System.Collections.Generic;
-using System.Net;
-using System.Net.Mail;
-using System.Security.Claims;
-using System.Web;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 
 
 namespace OSPPOS.Controllers
 {
-    public class PermissionController(XContext xContext, UserManager<AppUser> userManager, RoleManager<AppRole> roleManager, SignInManager<AppUser> signinmanager, IWebHostEnvironment environment, EntityService entityService, INotyfService notyfService, IDataProtectionProvider dataProvider) : Controller
+    public class PermissionController(XContext xContext, UserManager<AppUser> userManager, RoleManager<AppRole> roleManager, SignInManager<AppUser> signinmanager, IWebHostEnvironment environment,  INotyfService notyfService, IDataProtectionProvider dataProvider) : Controller
     {
         public readonly XContext xct = xContext;
         public readonly UserManager<AppUser> usm = userManager;
         public readonly RoleManager<AppRole> rol = roleManager;
         public readonly SignInManager<AppUser> sim = signinmanager;
         public readonly IWebHostEnvironment env = environment;
-        public readonly EntityService ens = entityService;
+     
         public readonly INotyfService notyf = notyfService;
         public readonly IDataProtector protector = dataProvider.CreateProtector("IdProtector");
 
@@ -298,7 +290,7 @@ namespace OSPPOS.Controllers
                 Module=addPermissionVM.ModuleName,
                 Description= addPermissionVM.Description,
             };
-            bool result = await ens.AddEntityAsync(addThisPermission, User);
+            bool result = await xct.Permissions.AddAsync(addThisPermission, User);
             if (!result)
             {
                 notyf.Error("An error occurred while processing the request.", 5);

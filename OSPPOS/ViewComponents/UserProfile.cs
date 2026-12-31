@@ -1,8 +1,7 @@
 ﻿
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using OSPPOS.Models;
+using OSPPOS_Domain.Models;
 
 namespace OSPPOS.ViewComponents
 {

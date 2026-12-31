@@ -1,16 +1,4 @@
-﻿using DocumentFormat.OpenXml.Office2010.Excel;
-using DocumentFormat.OpenXml.Wordprocessing;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Models;
-using System;
-using System.ComponentModel.DataAnnotations;
-using static DMX.Constants.Permissions;
-
-
-
-
-namespace OSPPOS.ViewModels
+﻿namespace OSPPOS.ViewModels
 {
     public class ViewProductsVM
     {

@@ -2,11 +2,12 @@
 using Microsoft.AspNetCore.Mvc;
 using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Domain.Models;
 
 
 
 
-namespace DMX.ViewComponents
+namespace OSPPOS.ViewComponents
 {
     public class UserComponent  (UserManager < AppUser > userManager): ViewComponent
     {

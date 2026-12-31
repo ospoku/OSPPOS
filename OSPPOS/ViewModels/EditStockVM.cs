@@ -1,4 +1,4 @@
-﻿using OSPPOS.Models;
+﻿using OSPPOS_Domain.Models;
 
 
 

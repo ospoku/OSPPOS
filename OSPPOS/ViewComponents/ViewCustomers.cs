@@ -1,9 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OSPPOS.Data;
-using OSPPOS.Enums;
-using OSPPOS.Models;
 using OSPPOS.ViewModels;
-using System.ComponentModel.DataAnnotations;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.ViewComponents
 {
@@ -11,7 +8,7 @@ namespace OSPPOS.ViewComponents
     {
         public IViewComponentResult Invoke()
         {
-            var cust = ctx.Customers.OrderBy(c => c.Name).Select(c => new ViewCustomersVM() { CustomerId =c.CustomerId, 
+            var cust = ctx.Customers.OrderBy(c => c.Name).Select(c => new ViewCustomersDTO() { CustomerId =c.CustomerId, 
                 Name=c.Name ,
                 Phone=c.Phone,
                 Email=c.Email, 

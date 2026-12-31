@@ -4,18 +4,13 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Data;
-using OSPPOS.Models;
 using OSPPOS.ViewModels;
-using System;
-using System.Diagnostics.CodeAnalysis;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 using System.Net;
 using System.Net.Mail;
-using System.Security.Claims;
 
 namespace OSPPOS.Controllers
 {

@@ -1,7 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Models;
-using System.ComponentModel.DataAnnotations;
+﻿using OSPPOS_Domain.Models;
 
 
 
@@ -35,9 +32,10 @@ namespace OSPPOS.ViewModels
         = false;
         public bool CanInsert { get;set; } = false;
         public bool CanUpdate { get;set; }
-    
+        public string OrderNumber { get; set; }
         public bool CanPrint {  get; set; }
         public Guid PublicId { get; set; }
+        public DateTime? DueDate { get; set; }
     }
 }
 

@@ -7,7 +7,7 @@ namespace OSPPOS.ViewComponents
     {
         public IViewComponentResult Invoke()
         {
-            AddCustomerVM vm = new();
+            AddCustomerDTO vm = new();
 
             return View(vm);
         }
