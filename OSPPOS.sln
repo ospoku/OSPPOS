@@ -1,9 +1,17 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37314.3 d17.14
+VisualStudioVersion = 17.14.37314.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OSPPOS", "OSPPOS\OSPPOS.csproj", "{21914C0E-DAB5-4C20-805F-B9328B65EC9C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OSPPOS-API", "OSPPOS-API\OSPPOS-API.csproj", "{3230C423-2338-4D65-BC33-F5D473EFA364}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OSPPOS-Application", "OSPPOS-Application\OSPPOS-Application.csproj", "{7B8F9B26-1342-4B0E-87A1-275E03F03232}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OSPPOS-Domain", "OSPPOS-Domain\OSPPOS-Domain.csproj", "{A3811CB0-462B-4B51-9F3D-82BEC703317D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OSPPOS-Infrastructure", "OSPPOS-Infrastructure\OSPPOS-Infrastructure.csproj", "{CABD2977-DA70-40F4-8371-4AA55B424082}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +23,22 @@ Global
 		{21914C0E-DAB5-4C20-805F-B9328B65EC9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{21914C0E-DAB5-4C20-805F-B9328B65EC9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{21914C0E-DAB5-4C20-805F-B9328B65EC9C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3230C423-2338-4D65-BC33-F5D473EFA364}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3230C423-2338-4D65-BC33-F5D473EFA364}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3230C423-2338-4D65-BC33-F5D473EFA364}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3230C423-2338-4D65-BC33-F5D473EFA364}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B8F9B26-1342-4B0E-87A1-275E03F03232}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B8F9B26-1342-4B0E-87A1-275E03F03232}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B8F9B26-1342-4B0E-87A1-275E03F03232}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B8F9B26-1342-4B0E-87A1-275E03F03232}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A3811CB0-462B-4B51-9F3D-82BEC703317D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3811CB0-462B-4B51-9F3D-82BEC703317D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3811CB0-462B-4B51-9F3D-82BEC703317D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3811CB0-462B-4B51-9F3D-82BEC703317D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CABD2977-DA70-40F4-8371-4AA55B424082}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CABD2977-DA70-40F4-8371-4AA55B424082}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CABD2977-DA70-40F4-8371-4AA55B424082}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CABD2977-DA70-40F4-8371-4AA55B424082}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
