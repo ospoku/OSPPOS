@@ -1,28 +1,16 @@
-﻿using AspNetCoreHero.ToastNotification.Abstractions;
-
-using Microsoft.AspNetCore.Identity;
-using OSPPOS.Data;
-using OSPPOS.Models;
+﻿using Microsoft.AspNetCore.Identity;
 using OSPPOS_Domain.Models;
 using OSPPOS_Infrastructure.Data;
 using System.Security.Claims;
-using static DMX.Constants.Permissions;
 
 namespace OSPPOS_Application.Services
 {
-    public class IAssignmentService
+    public class IAssignmentService(UserManager<AppUser> userManager, XContext context)
     {
-        private readonly UserManager<AppUser> usm;
-        private readonly INotyfService notyf;
+        private readonly UserManager<AppUser> usm = userManager;
+      
 
-        private readonly XContext dcx;
-
-        public IAssignmentService(UserManager<AppUser> userManager, XContext context, INotyfService notyfService)
-        {
-            usm = userManager;
-            notyf = notyfService;
-            dcx = context;
-        }
+        private readonly XContext dcx = context;
 
         public async Task<bool> AssignUsers<T>(T model, ClaimsPrincipal userClaims) where T : class
         {
@@ -44,7 +32,7 @@ namespace OSPPOS_Application.Services
             }
             catch (Exception ex)
             {
-                notyf.Error("An error occurred: " + ex.Message, 5);
+              
                 return false;
             }
         }

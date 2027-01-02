@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Application.DTO;
 using OSPPOS_Domain.Models;
 
 namespace OSPPOS_Application.Interfaces
@@ -25,7 +26,7 @@ namespace OSPPOS_Application.Interfaces
         // Profile management
         Task<IdentityResult> UpdateProfileAsync(
             string userId,
-            EditProfileVM editProfileVM,
+            EditProfileDTO editProfileVM,
             byte[]? picture = null);
 
         Task<IdentityResult> DeletePhotoAsync(string userId);

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace OSPPOS.ViewModels
+namespace OSPPOS_Application.DTO
 {
     public class ViewUsersDTO
     {

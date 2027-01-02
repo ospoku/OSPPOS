@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using OSPPOS.Interfaces;
 using OSPPOS.ViewModels;
+using OSPPOS_Application.Interfaces;
 
 namespace OSPPOS_API.Controllers
 {

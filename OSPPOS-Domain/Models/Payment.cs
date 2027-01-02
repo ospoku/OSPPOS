@@ -13,8 +13,10 @@ namespace OSPPOS_Domain.Models
 
             public Customer? Customer { get; set; }
             public decimal Amount { get; set; }
+       
         public int PaymentMethodId { get; set; }
-            public PaymentMethod PaymentMethod { get; set; }   // enum (Cash, MoMo, Card, Bank)
+        [ForeignKey("PaymentMethodId")]
+        public PaymentMethod PaymentMethod { get; set; }   // enum (Cash, MoMo, Card, Bank)
 
             public string? Reference { get; set; }      // MoMo / bank ref
             public string? Notes { get; set; }

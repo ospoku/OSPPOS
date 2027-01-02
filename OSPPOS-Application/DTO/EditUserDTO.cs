@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 
-namespace OSPPOS.ViewModels
+namespace OSPPOS_Application.DTO
 {
     public class EditUserDTO
     {
@@ -23,8 +23,7 @@ namespace OSPPOS.ViewModels
       
 
           
-            
-        
+
 
             [Display(Name = "Email Confirmed")]
             public bool EmailConfirmed { get; set; }  // Checkbox for admin

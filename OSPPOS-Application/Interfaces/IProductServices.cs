@@ -1,6 +1,8 @@
 ﻿
 using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Application.DTO;
+using OSPPOS_Domain.Models;
 
 namespace OSPPOS_Application.Interfaces
 {
@@ -13,10 +15,10 @@ namespace OSPPOS_Application.Interfaces
         Task<Product?> GetProduct(int id);
 
         // Add product
-        Task<int> AddProduct(AddProductVM model);
+        Task<int> AddProduct(AddProductDTO model);
 
         // Update product
-        Task<int> EditProduct(int id, AddProductVM model);
+        Task<int> EditProduct(int id, AddProductDTO model);
 
         // Activate / deactivate product
         Task<int> ToggleActive(int id);

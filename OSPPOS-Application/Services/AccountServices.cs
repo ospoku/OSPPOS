@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Application.DTO;
 using OSPPOS_Application.Interfaces;
+using OSPPOS_Domain.Models;
 
 namespace OSPPOS_Application.Services
 {
@@ -78,7 +80,7 @@ namespace OSPPOS_Application.Services
         // UPDATE PROFILE
         public async Task<IdentityResult> UpdateProfileAsync(
             string userId,
-            EditProfileVM editProfileVM,
+            EditProfileDTO editProfileVM,
             byte[]? picture = null)
         {
             var user = await usm.FindByIdAsync(userId);
@@ -140,5 +142,7 @@ namespace OSPPOS_Application.Services
 
             return user?.EmailConfirmed ?? false;
         }
+
+     
     }
 }

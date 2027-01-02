@@ -1,10 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Models;
-using System.ComponentModel.DataAnnotations;
 
 
-namespace OSPPOS.ViewModels
+namespace OSPPOS_Application.DTO
 {
     public class EditProductDTO
     {

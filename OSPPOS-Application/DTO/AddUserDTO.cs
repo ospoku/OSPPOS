@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace OSPPOS.ViewModels
+namespace OSPPOS_Application.DTO
 {
     public class AddUserDTO
     {

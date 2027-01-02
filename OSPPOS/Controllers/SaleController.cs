@@ -151,10 +151,10 @@ namespace OSPPOS.Controllers
                 sale.CustomerId = model.CustomerId;
                 sale.SaleDate = model.SaleDate;
                 sale.InvoiceNumber = model.InvoiceNumber;
-                sale.TotalAmount = model.TotalAmount;
+                //sale.TotalAmount = model.TotalAmount;
                 sale.Discount = model.Discount;
                 sale.Tax = model.Tax;
-                sale.PaymentMethod = model.PaymentMethod;
+                //sale.PaymentMethod = model.PaymentMethod;
                 sale.Notes = model.Notes;
              
 

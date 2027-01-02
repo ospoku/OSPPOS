@@ -1,6 +1,6 @@
 ﻿using DMX.Services;
-using OSPPOS.Data;
-using OSPPOS.Models;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS.Services
 {
@@ -8,7 +8,7 @@ namespace OSPPOS.Services
     {
 
         public readonly XContext xct = context;
-        List<Message> userMessages = new();
+        private List<Message> userMessages = new();
 
         public List<Message> GetMessages(string Receiver, bool bIsGetOnlyUnread, XContext xct)
         {

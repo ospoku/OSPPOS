@@ -1,4 +1,4 @@
-﻿namespace OSPPOS.ViewModels
+﻿namespace OSPPOS_Application.DTO
 {
     public class AddPermissionDTO
     {

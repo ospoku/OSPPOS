@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 
 
@@ -15,7 +16,7 @@ namespace OSPPOS_Domain.Models
           
 
             // Relationships
-            public ICollection<SaleItem> Items { get; set; } = [];
+            public ICollection<SaleItem> SaleItems { get; set; } = [];
             public ICollection<Payment> Payments { get; set; } = [];
 
             // Discounts
@@ -23,7 +24,7 @@ namespace OSPPOS_Domain.Models
       
 
             // Core calculations
-            public decimal SubTotal => Items.Sum(i => i.LineTotal);
+            public decimal SubTotal => SaleItems.Sum(i => i.LineTotal);
 
   
 
@@ -37,8 +38,10 @@ namespace OSPPOS_Domain.Models
 
         public string? WalkInCustomerName { get; set; }
         public string? Notes { get; set; }
-        public Enums.PaymentMethod PaymentMethod { get; set; }
-        public SaleItem SaleItems { get; set; }
+        [ForeignKey("PaymentMethodId")]
+        public PaymentMethod PaymentMethod { get; set; }
+        public int PaymentMethodId { get; set; }
+        //public ICollection< SaleItem> SaleItems { get; set; }
         public string InvoiceNumber { get;  set; }
         public int Tax { get;  set; }
     }

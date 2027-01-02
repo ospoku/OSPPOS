@@ -1,3 +1,4 @@
+using AspNetCoreHero.ToastNotification.Abstractions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OSPPOS_Infrastructure.Data;
@@ -6,10 +7,10 @@ using OSPPOS_Infrastructure.Data;
 namespace OSPPOS.Controllers;
 
 [Authorize]
-public class InventoryController(XContext db) : Controller
+public class InventoryController(XContext db,INotyfService notyf) : Controller
 {
     private readonly XContext ctx = db;
- 
+    public readonly INotyfService notification = notyf;
 
 
 

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace ODS.Controllers
+namespace OSPPOS.Controllers
 {
     public class ReportController:Controller
     {

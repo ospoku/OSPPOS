@@ -1,9 +1,9 @@
-﻿
-using OSPPOS.Models;
+﻿using OSPPOS.Models;
 using OSPPOS.ViewModels;
 using OSPPOS_Application.DTO;
+using OSPPOS_Domain.Models;
 
-namespace OSPPOS.Interfaces
+namespace OSPPOS_Application.Interfaces
 {
     public interface ICustomerServices
     {
@@ -11,7 +11,7 @@ namespace OSPPOS.Interfaces
 
         Task<int> AddCustomer(AddCustomerDTO dto);
 
-        Task<Customer?> GetCustomer(string publicId);
+        Task<Customer?> GetCustomer(Guid publicId);
 
         Task<Customer?> GetCustomerById(int customerId);
 

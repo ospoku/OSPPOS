@@ -1,6 +1,6 @@
 ﻿using OSPPOS.Models;
 
-namespace OSPPOS.ViewModels
+namespace OSPPOS_Application.DTO
 {
     public class ViewStocksVM
     {
@@ -12,7 +12,7 @@ namespace OSPPOS.ViewModels
         public string SupplierInvoice { get; set; }
         public string Notes { get; set; }
         public DateOnly DateReceived { get; set; }
-        public List<AddStockBatchItemVM> AddStockBatchItems { get; set; }
+ 
         public List<StockBatchItem> StockBatchItems {  get; set; }
         
     }

@@ -1,14 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS_Domain.Models;
-using System.ComponentModel.DataAnnotations;
+﻿using OSPPOS_Domain.Models;
 
 
 
 
-namespace OSPPOS.ViewModels
+namespace OSPPOS_Application.DTO
 {
-    public class ViewSalesVM
+    public class ViewSalesDTO
     {
         public int? CustomerId { get; set; }
         public string SaleNumber { get; set; }
@@ -24,7 +21,7 @@ namespace OSPPOS.ViewModels
         public string? Notes { get; set; }
         public decimal DiscountPercent { get; set; } = 0;
         public decimal Discount { get; set; } = 0;
-        public List<SaleItemVM> Items { get; set; } = [];
+        public List<SaleItemDTO> Items { get; set; } = [];
 
         // For initial cash payment
         public decimal CashReceived { get; set; } = 0;
@@ -39,6 +36,9 @@ namespace OSPPOS.ViewModels
         public bool CanPrint {  get; set; }
         public Guid PublicId { get; set; }
         public DateTime? DueDate { get; set; }
+        public int Id { get; internal set; }
+        public string InvoiceNumber { get; internal set; }
+        public int Tax { get; internal set; }
     }
 }
 

@@ -1,6 +1,7 @@
 ﻿using OSPPOS.Models;
+using OSPPOS_Domain.Models;
 
-namespace OSPPOS.ViewModels
+namespace OSPPOS_Application.DTO
 {
     public class DebtorReportDTO
     {

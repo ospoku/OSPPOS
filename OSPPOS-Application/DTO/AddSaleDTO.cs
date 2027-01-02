@@ -1,9 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Enums;
-using OSPPOS.Models;
 using OSPPOS.ViewModels;
-using System.ComponentModel.DataAnnotations;
+using OSPPOS_Domain.Models;
 
 
 
@@ -19,7 +16,7 @@ namespace OSPPOS_Application.DTO
         public string? Notes { get; set; }
         public decimal DiscountPercent { get; set; } = 0;
         public decimal Discount { get; set; } = 0;
-        public List<SaleItemVM> Items { get; set; } = [];
+        public List<SaleItemDTO> Items { get; set; } = [];
 
         public string? PaymentReference { get; set; }
         public int PaymentStatusId {  get; set; }
@@ -30,7 +27,7 @@ namespace OSPPOS_Application.DTO
   
         public decimal InitialPayment { get; set; } = 0;
 
-        public Enums.PaymentMethod PaymentMethod { get; set; }
+        public PaymentMethod PaymentMethod { get; set; }
 
 
  

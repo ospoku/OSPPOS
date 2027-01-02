@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using OSPPOS.Helpers;
 using OSPPOS.ViewModels;
 using OSPPOS_Domain.Models;
@@ -290,7 +291,9 @@ namespace OSPPOS.Controllers
                 Module=addPermissionVM.ModuleName,
                 Description= addPermissionVM.Description,
             };
-            bool result = await xct.Permissions.AddAsync(addThisPermission, User);
+
+            xct.Permissions.Add(addThisPermission);
+            bool result = await xct.SaveChangesAsync() > 0;
             if (!result)
             {
                 notyf.Error("An error occurred while processing the request.", 5);

@@ -1,8 +1,9 @@
-﻿
-using OSPPOS.Models;
+﻿using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Application.DTO;
+using OSPPOS_Domain.Models;
 
-namespace OSPPOS.Interfaces
+namespace OSPPOS_Application.Interfaces
 {
     public interface ISupplierServices
     {
@@ -10,9 +11,9 @@ namespace OSPPOS.Interfaces
 
         Task<Supplier?> GetSupplier(int id);
 
-        Task<bool> AddSupplier(AddSupplierVM model);
+        Task<bool> AddSupplier(AddSupplierDTO model);
 
-        Task<bool> UpdateSupplier(int id, AddSupplierVM model);
+        Task<bool> UpdateSupplier(int id, AddSupplierDTO model);
 
         Task<bool> DeleteSupplier(int id);
     }

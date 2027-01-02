@@ -1,17 +1,8 @@
-﻿
-using AspNetCoreHero.ToastNotification.Abstractions;
-using DocumentFormat.OpenXml.Drawing;
-using DocumentFormat.OpenXml.Wordprocessing;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using OSPPOS.Data;
-using OSPPOS.Interfaces;
-using OSPPOS.Models;
-using OSPPOS.ViewComponents;
-using OSPPOS.ViewModels;
+﻿using Microsoft.EntityFrameworkCore;
 using OSPPOS_Application.DTO;
 using OSPPOS_Application.Interfaces;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 
 namespace OSPPOS_Application.Services
 {

@@ -1,4 +1,6 @@
-﻿namespace OSPPOS.ViewModels
+﻿using OSPPOS_Application.DTO;
+
+namespace OSPPOS.ViewModels
 {
     public class ViewPermissionsVM
     {

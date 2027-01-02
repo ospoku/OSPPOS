@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client;
 using OSPPOS.Models;
 using OSPPOS_Domain.Models;
 using System.Security.Claims;
@@ -111,19 +112,19 @@ namespace OSPPOS_Infrastructure.Data
             // =========================
             // 📦 STOCK BATCHES (GRN)
             // =========================
-        
-            //if (!dcx.PaymentMethods.Any())
-            //{
-            //    dcx.PaymentMethods.AddRange(
-            //        new PaymentMethod { Name = "Cash", Code = "CASH" },
-            //        new PaymentMethod { Name = "Mobile Money", Code = "MOMO" },
-            //        new PaymentMethod { Name = "Bank Transfer", Code = "BANK" },
-            //        new PaymentMethod { Name = "Card", Code = "CARD" },
-            //        new PaymentMethod { Name = "Cheque", Code = "CHQ" }
-            //    );
 
-            //    dcx.SaveChanges();
-            //}
+            if (!dcx.PaymentMethods.Any())
+            {
+                dcx.PaymentMethods.AddRange(
+                    new PaymentMethod { Name = "Cash", Code = "CASH" },
+                    new PaymentMethod { Name = "Mobile Money", Code = "MOMO" },
+                    new PaymentMethod { Name = "Bank Transfer", Code = "BANK" },
+                    new PaymentMethod { Name = "Card", Code = "CARD" },
+                    new PaymentMethod { Name = "Cheque", Code = "CHQ" }
+                );
+
+                dcx.SaveChanges();
+            }
 
             // =========================
             // LOAD DATA
@@ -162,23 +163,23 @@ namespace OSPPOS_Infrastructure.Data
                             CustomerId = rand.Next(0, 2) == 1 ? customers[rand.Next(customers.Count)].CustomerId : null,
                             WalkInCustomerName = $"Walk-in {i}",
                             Discount = rand.Next(0, 20),
-                       
-                            Items = items
+                       InvoiceNumber="sssssss",
+                            SaleItems = items,
+                            PaymentMethodId=1,
                         };
 
                         if (rand.Next(0, 2) == 1)
                         {
                             var total = items.Sum(x => x.Quantity * x.UnitPrice);
 
-                        Sale.Payments = new List<Payment>
-                        {
-                            new Payment
-                            {
+                        Sale.Payments =
+                        [
+                            new() {
                                 Amount = total * 0.5m,
                                 PaymentDate = DateTime.UtcNow,
                                 PaymentMethodId=1
                             }
-                        };
+                        ];
                         }
 
                         Sales.Add(Sale);

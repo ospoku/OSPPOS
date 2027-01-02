@@ -1,11 +1,11 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
-using OSPPOS.Data;
-using OSPPOS.Models;
-using OSPPOS.ViewModels;
+using OSPPOS_Application.DTO;
 using OSPPOS_Application.Interfaces;
+using OSPPOS_Domain.Models;
+using OSPPOS_Infrastructure.Data;
 
-namespace OSPPOS.Services
+namespace OSPPOS_Application.Services
 {
     public class ProductServices(XContext ctx) : IProductServices
     {
@@ -34,7 +34,7 @@ namespace OSPPOS.Services
         }
 
         // ADD PRODUCT
-        public async Task<int> AddProduct(AddProductVM model)
+        public async Task<int> AddProduct(AddProductDTO model)
         {
             var product = new Product
             {
@@ -65,7 +65,7 @@ namespace OSPPOS.Services
         }
 
         // EDIT PRODUCT
-        public async Task<int> EditProduct(int id, AddProductVM model)
+        public async Task<int> EditProduct(int id, AddProductDTO model)
         {
             var product = await dcx.Products.FindAsync(id);
 

@@ -1,9 +1,10 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
-using OSPPOS.Data;
-using OSPPOS.Interfaces;
+
 using OSPPOS.Models;
 using OSPPOS.ViewModels;
+using OSPPOS_Application.DTO;
+using OSPPOS_Application.Interfaces;
 using OSPPOS_Domain.Models;
 using OSPPOS_Infrastructure.Data;
 
@@ -29,7 +30,7 @@ namespace OSPPOS_Application.Services
         }
 
         // ADD SUPPLIER
-        public async Task<bool> AddSupplier(AddSupplierVM model)
+        public async Task<bool> AddSupplier(AddSupplierDTO model)
         {
             var supplier = new Supplier
             {
@@ -47,7 +48,7 @@ namespace OSPPOS_Application.Services
 
         // UPDATE SUPPLIER
         public async Task<bool> UpdateSupplier(
-            int id, AddSupplierVM model)
+            int id, AddSupplierDTO model)
         {
             var supplier = await dcx.Suppliers.FindAsync(id);
 
